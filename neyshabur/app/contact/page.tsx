@@ -52,7 +52,7 @@ export default function ContactPage() {
       form.appliance ? `دستگاه: ${form.appliance}` : '',
       form.brand ? `برند: ${form.brand}` : '',
       form.problem ? `شرح مشکل: ${form.problem.trim()}` : '',
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
 
     const whatsappUrl = `https://wa.me/989350844349?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
