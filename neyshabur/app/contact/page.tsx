@@ -119,7 +119,7 @@ export default function ContactPage() {
               <h2 className="mb-3 font-bold text-navy">ساعات کاری</h2>
               <p className="text-sm text-muted-foreground">
                 خدمات تعمیر در نیشابور در ساعات اداری ارائه می‌شود. برای تعمیرات
-                اضطراری، تماس بگیرید تا در صورت امکان خدمات Same-day ارائه دهیم.
+                اضطراری، تماس بگیرید تا در صورت امکان خدمات همان‌روز ارائه دهیم.
               </p>
             </div>
 
