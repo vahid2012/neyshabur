@@ -94,7 +94,7 @@ export default function ServicePage({ params }: Props) {
     lines.forEach((line, i) => {
       if (line.startsWith('# ')) {
         flushList(i);
-        elements.push(<h1 key={i} className="sr-only">{line.slice(2)}</h1>);
+        // The visible page title is the single H1; skip the markdown title here.
       } else if (line.startsWith('## ')) {
         flushList(i);
         elements.push(<h2 key={i} className="mt-8 mb-3 text-xl font-bold text-navy">{line.slice(3)}</h2>);
