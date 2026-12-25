@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((a) => a.verified)
     .map((a) => ({
       url: `${base}/areas/${a.slug}`,
-        changeFrequency: 'monthly',
+      changeFrequency: 'monthly',
       priority: 0.7,
     }));
 
