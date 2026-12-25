@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور',
+    title: 'تعمیر لوازم خانگی گلزاری در نیشابور',
     description: 'تعمیر لوازم خانگی در نیشابور و مناطق تحت پوشش',
   },
   robots: {
@@ -96,7 +96,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'تعمیرات تخصصی لوازم خانگی گلزاری',
+              name: 'تعمیر لوازم خانگی گلزاری',
               url: 'https://neyshabur-repair.ir',
               inLanguage: 'fa-IR',
             }),
