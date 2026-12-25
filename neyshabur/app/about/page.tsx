@@ -58,9 +58,9 @@ export default function AboutPage() {
             انجام می‌دهیم. تعمیرات ما شامل برندهای معتبر داخلی و خارجی است.
           </p>
           <p>
-            رویکرد ما در گلزاری مبتنی بر صداقت، شفافیت و کیفیت است. ما هزینه تعمیر
-            را پیش از شروع کار به‌طور شفاف اعلام می‌کنیم، از قطعات اصلی و
-            باکیفیت استفاده می‌کنیم و برای تعمیرات انجام‌شده ضمانت ارائه می‌دهیم.
+            رویکرد ما در گلزاری بر عیب‌یابی، توضیح روشن مشکل و اعلام هزینه پیش از
+            شروع تعمیر است. نوع قطعه موردنیاز و شرایط انجام کار نیز پیش از اقدام
+            با مشتری هماهنگ می‌شود.
           </p>
         </div>
 
@@ -84,26 +84,26 @@ export default function AboutPage() {
           </div>
           <div className="rounded-xl border p-6">
             <ShieldCheck className="mb-3 h-8 w-8 text-turquoise" />
-            <h2 className="mb-2 font-bold text-navy">ضمانت تعمیر</h2>
+            <h2 className="mb-2 font-bold text-navy">شفافیت هزینه</h2>
             <p className="text-sm text-muted-foreground">
-              ما برای تعمیرات انجام‌شده ضمانت ارائه می‌دهیم تا اطمینان شما از
-              کیفیت کار تضمین شود.
+              پیش از شروع تعمیر، نتیجه بررسی و هزینه پیشنهادی به مشتری اعلام
+              می‌شود تا درباره انجام کار تصمیم بگیرد.
             </p>
           </div>
           <div className="rounded-xl border p-6">
             <Wrench className="mb-3 h-8 w-8 text-turquoise" />
-            <h2 className="mb-2 font-bold text-navy">قطعات اصلی</h2>
+            <h2 className="mb-2 font-bold text-navy">هماهنگی قطعات</h2>
             <p className="text-sm text-muted-foreground">
-              استفاده از قطعات اصلی و باکیفیت برای تضمین کیفیت تعمیر و افزایش عمر
-              دستگاه.
+              در صورت نیاز به تعویض قطعه، نوع قطعه و هزینه آن پیش از انجام کار
+              با مشتری مطرح می‌شود.
             </p>
           </div>
           <div className="rounded-xl border p-6">
             <MapPin className="mb-3 h-8 w-8 text-turquoise" />
-            <h2 className="mb-2 font-bold text-navy">خدمات در محل</h2>
+            <h2 className="mb-2 font-bold text-navy">هماهنگی خدمات</h2>
             <p className="text-sm text-muted-foreground">
-              تعمیر در محل مشتری در نیشابور و مناطق تحت پوشش بدون نیاز به
-              جابجایی دستگاه.
+              محل و شیوه بررسی یا تعمیر، با توجه به نوع دستگاه و شرایط آن
+              هنگام ثبت درخواست هماهنگ می‌شود.
             </p>
           </div>
         </div>
@@ -113,9 +113,9 @@ export default function AboutPage() {
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>• ارائه خدمات تعمیر با کیفیت و حرفه‌ای</li>
             <li>• شفافیت کامل در هزینه‌ها</li>
-            <li>• استفاده از قطعات اصلی و باکیفیت</li>
-            <li>• ارائه ضمانت برای تعمیرات</li>
-            <li>• خدمات در محل مشتری</li>
+            <li>• توضیح مشکل و راهکار پیشنهادی پیش از تعمیر</li>
+            <li>• اعلام هزینه پیش از شروع کار</li>
+            <li>• هماهنگی درباره قطعات و شیوه انجام تعمیر</li>
             <li>• احترام به وقت مشتری و خدمات به‌موقع</li>
             <li>• مشاوره صادقانه درباره تعمیر یا تعویض</li>
           </ul>

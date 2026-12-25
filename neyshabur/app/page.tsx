@@ -62,18 +62,18 @@ const features = [
   },
   {
     icon: ShieldCheck,
-    title: 'ضمانت تعمیر',
-    desc: 'ارائه ضمانت برای تعمیرات انجام‌شده',
+    title: 'شفافیت هزینه',
+    desc: 'اعلام هزینه پیشنهادی پیش از شروع تعمیر',
   },
   {
     icon: Clock,
     title: 'خدمات سریع',
-    desc: 'تعمیر در محل در کوتاه‌ترین زمان',
+    desc: 'هماهنگی زمان بررسی و انجام خدمات',
   },
   {
     icon: Wrench,
-    title: 'قطعات اصلی',
-    desc: 'استفاده از قطعات اصلی و باکیفیت',
+    title: 'عیب‌یابی تخصصی',
+    desc: 'بررسی علت خرابی پیش از پیشنهاد تعمیر',
   },
 ];
 
@@ -94,8 +94,8 @@ export default function HomePage() {
               </h1>
               <p className="text-lg leading-relaxed text-white/90">
                 مرکز تخصصی تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
-                اجاق گاز و سایر لوازم خانگی در نیشابور. خدمات حرفه‌ای با قطعات
-                اصلی و ضمانت تعمیر.
+                اجاق گاز و سایر لوازم خانگی در نیشابور. بررسی مشکل، اعلام هزینه
+                پیش از تعمیر و هماهنگی خدمات.
               </p>
               <div className="flex flex-col gap-4 sm:flex-row">
                 <a
@@ -119,7 +119,7 @@ export default function HomePage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
                 <div className="absolute bottom-4 right-4 left-4 rounded-xl bg-white/95 p-4 backdrop-blur">
-                  <p className="text-sm font-bold text-navy">تعمیر حرفه‌ای در محل شما</p>
+                  <p className="text-sm font-bold text-navy">خدمات تعمیر لوازم خانگی</p>
                   <p className="text-xs text-muted-foreground">نیشابور و مناطق تحت پوشش</p>
                 </div>
               </div>
