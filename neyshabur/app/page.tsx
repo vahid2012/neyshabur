@@ -57,8 +57,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 const features = [
   {
     icon: Award,
-    title: 'تکنسین متخصص',
-    desc: 'تعمیر توسط تکنسین‌های باتجربه و متخصص',
+    title: 'بررسی و عیب‌یابی',
+    desc: 'بررسی علت خرابی پیش از پیشنهاد تعمیر',
   },
   {
     icon: ShieldCheck,
@@ -67,8 +67,8 @@ const features = [
   },
   {
     icon: Clock,
-    title: 'خدمات سریع',
-    desc: 'هماهنگی زمان بررسی و انجام خدمات',
+    title: 'هماهنگی خدمات',
+    desc: 'زمان و شیوه انجام خدمات پس از بررسی اولیه هماهنگ می‌شود',
   },
   {
     icon: Wrench,
@@ -230,7 +230,7 @@ export default function HomePage() {
         <div className="mb-8 text-center">
           <h2 className="text-3xl font-bold text-navy">مناطق تحت پوشش</h2>
           <p className="mt-2 text-muted-foreground">
-            مناطقی که خدمات تعمیر گلزاری در آن‌ها ارائه می‌شود
+            نیشابور و مناطق اطراف؛ امکان سرویس‌دهی خارج از شهر پس از هماهنگی تأیید می‌شود
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
