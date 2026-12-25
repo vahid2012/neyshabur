@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { Phone, MapPin, Wrench, Mail } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import { services } from '@/lib/services';
 import { brands } from '@/lib/brands';
-import { siteConfig, externalLinks } from '@/lib/site-config';
+import { siteConfig } from '@/lib/site-config';
 import { Logo } from '@/components/logo';
 
 export function Footer() {
@@ -120,25 +120,6 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
-        </div>
-
-        <div className="mt-8 border-t border-white/10 pt-6">
-          <h3 className="mb-3 text-sm font-bold text-turquoise-light">
-            منابع و وب‌سایت‌های مرتبط
-          </h3>
-          <div className="flex flex-col gap-2">
-            {externalLinks.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="text-sm text-white/70 transition hover:text-turquoise-light"
-              >
-                {link.anchor}
-              </a>
-            ))}
           </div>
         </div>
 
