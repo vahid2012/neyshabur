@@ -160,7 +160,7 @@ export default function AreaPage({ params }: Props) {
         <section className="my-8">
           <h2 className="mb-4 text-2xl font-bold text-navy">خدمات تعمیر در {area.name}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            {services.slice(0, 6).map((s) => (
+            {services.map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
