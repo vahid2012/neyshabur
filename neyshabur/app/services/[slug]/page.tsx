@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Phone, ChevronLeft, CheckCircle } from 'lucide-react';
+import { Phone, ChevronLeft } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ContactCTA } from '@/components/contact-cta';
@@ -42,7 +42,11 @@ export default function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   const content = generateServiceContent(service);
-  const relatedBrands = brands.slice(0, 6);
+  const relatedBrands = brands.filter((brand) =>
+    brand.appliances.some((appliance) =>
+      appliance.includes(service.shortTitle) || service.shortTitle.includes(appliance)
+    )
+  );
   const relatedPosts = blogPosts
     .filter((p) => p.category === service.shortTitle || p.category.includes(service.shortTitle))
     .slice(0, 3);
@@ -94,7 +98,7 @@ export default function ServicePage({ params }: Props) {
     lines.forEach((line, i) => {
       if (line.startsWith('# ')) {
         flushList(i);
-        elements.push(<h1 key={i} className="sr-only">{line.slice(2)}</h1>);
+        // The visible page title is the single H1; skip the markdown title here.
       } else if (line.startsWith('## ')) {
         flushList(i);
         elements.push(<h2 key={i} className="mt-8 mb-3 text-xl font-bold text-navy">{line.slice(3)}</h2>);
@@ -169,19 +173,15 @@ export default function ServicePage({ params }: Props) {
 
         <div className="prose-persian max-w-none">{renderContent()}</div>
 
-        {/* Features highlight */}
-        <div className="my-8 grid gap-4 sm:grid-cols-2">
-          {[
-            'تشخیص دقیق و حرفه‌ای عیب',
-            'استفاده از قطعات اصلی',
-            'ضمانت برای تعمیرات انجام‌شده',
-            'خدمات تعمیر در محل مشتری',
-          ].map((item) => (
-            <div key={item} className="flex items-center gap-3 rounded-lg border p-4">
-              <CheckCircle className="h-5 w-5 shrink-0 text-turquoise" />
-              <span className="text-sm font-medium">{item}</span>
-            </div>
-          ))}
+        {/* Service process: factual, non-promissory guidance */}
+        <div className="my-8 rounded-lg border p-5">
+          <h2 className="mb-3 text-lg font-bold text-navy">پیش از ثبت درخواست</h2>
+          <ul className="list-disc space-y-2 pr-5 text-sm leading-7 text-muted-foreground">
+            <li>نوع دستگاه، برند و مدل آن را آماده کنید.</li>
+            <li>نشانه خرابی و کد خطای نمایشگر را دقیق توضیح دهید.</li>
+            <li>هزینه و زمان مراجعه پس از بررسی اولیه و هماهنگی اعلام می‌شود.</li>
+            <li>پیش از شروع تعمیر، درباره هزینه و نیاز به قطعه با شما هماهنگ می‌شود.</li>
+          </ul>
         </div>
 
         {serviceSecondaryImageMap[service.slug] && (
@@ -211,8 +211,8 @@ export default function ServicePage({ params }: Props) {
         </section>
 
         {/* Related Brands */}
-        <section className="my-8">
-          <h2 className="mb-4 text-2xl font-bold text-navy">برندهای قابل تعمیر</h2>
+        {relatedBrands.length > 0 && <section className="my-8">
+          <h2 className="mb-4 text-2xl font-bold text-navy">برندهای مرتبط با این دستگاه</h2>
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
             {relatedBrands.map((b) => (
               <Link
@@ -225,7 +225,7 @@ export default function ServicePage({ params }: Props) {
               </Link>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Related Articles */}
         <section className="my-8">

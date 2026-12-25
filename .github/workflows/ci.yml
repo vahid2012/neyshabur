@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [seo/technical-content-cleanup]
+  pull_request:
+    branches: [main]
+    paths:
+      - "neyshabur/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./neyshabur
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: neyshabur/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Build
+        run: npm run build

@@ -15,24 +15,6 @@ export const siteConfig = {
     'تعمیرات تخصصی لوازم خانگی در نیشابور و مناطق تحت پوشش؛ تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و سایر لوازم خانگی.',
 };
 
-export const externalLinks = [
-  {
-    url: 'https://www.hubsourcing.ir/buyers/apple/',
-    anchor: 'فهرست خریداران و فعالان حوزه محصولات اپل',
-    description: 'منبع مرجع برای شناسایی خریداران و فعالان بازار محصولات اپل.',
-  },
-  {
-    url: 'https://www.semnan-service.ir/%D8%AA%D8%B9%D9%85%D9%8A%D8%B1%D8%A7%D8%AA/%D9%84%D9%88%D8%A7%D8%B2%D9%85-%D8%AE%D8%A7%D9%86%DA%AF%D9%8A/',
-    anchor: 'اطلاعات و خدمات تعمیرات لوازم خانگی',
-    description: 'منبع اطلاعاتی برای خدمات تعمیرات لوازم خانگی.',
-  },
-  {
-    url: 'https://www.service-sos.ir/category/tv-repair-amol/',
-    anchor: 'راهنمای خدمات تعمیر تلویزیون',
-    description: 'راهنمای مرجع برای خدمات تعمیر تلویزیون.',
-  },
-];
-
 export const faqs = [
   {
     q: 'چه لوازم خانگی‌ای تعمیر می‌کنید؟',
