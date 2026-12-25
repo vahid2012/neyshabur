@@ -11,7 +11,7 @@ export const serviceAreas: ServiceArea[] = [
     slug: 'neyshabur',
     name: 'نیشابور',
     description:
-      'تعمیرات تخصصی لوازم خانگی در شهر نیشابور و محلات مختلف توسط تکنسین‌های متخصص گلزاری.',
+      'بررسی و هماهنگی تعمیر لوازم خانگی در شهر نیشابور و محلات مختلف.',
     verified: true,
     imageQuery: 'neyshabur iran city',
   },

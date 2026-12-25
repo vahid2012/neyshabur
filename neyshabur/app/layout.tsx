@@ -11,11 +11,11 @@ const vazirmatn = Vazirmatn({
 export const metadata: Metadata = {
   metadataBase: new URL('https://neyshabur-repair.ir'),
   title: {
-    default: 'تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور',
+    default: 'تعمیر لوازم خانگی گلزاری در نیشابور',
     template: '%s | تعمیرات گلزاری نیشابور',
   },
   description:
-    'تعمیرات تخصصی لوازم خانگی در نیشابور؛ تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و سایر لوازم خانگی با خدمات حرفه‌ای و تخصصی. تماس: 09350844349',
+    'تعمیر لوازم خانگی در نیشابور؛ بررسی و هماهنگی تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و سایر لوازم خانگی. تماس: 09350844349',
   keywords: [
     'تعمیر لوازم خانگی نیشابور',
     'تعمیر یخچال نیشابور',
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fa_IR',
     url: 'https://neyshabur-repair.ir',
-    siteName: 'تعمیرات تخصصی لوازم خانگی گلزاری',
-    title: 'تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور',
+    siteName: 'تعمیر لوازم خانگی گلزاری',
+    title: 'تعمیر لوازم خانگی گلزاری در نیشابور',
     description:
-      'تعمیرات تخصصی لوازم خانگی در نیشابور و مناطق تحت پوشش. تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون و سایر لوازم خانگی.',
+      'تعمیر لوازم خانگی در نیشابور و مناطق تحت پوشش؛ بررسی مشکل دستگاه و هماهنگی هزینه و شیوه انجام تعمیر.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور',
-    description: 'تعمیرات تخصصی لوازم خانگی در نیشابور و مناطق تحت پوشش',
+    title: 'تعمیر لوازم خانگی گلزاری در نیشابور',
+    description: 'تعمیر لوازم خانگی در نیشابور و مناطق تحت پوشش',
   },
   robots: {
     index: true,
@@ -75,12 +75,12 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
-              name: 'تعمیرات تخصصی لوازم خانگی گلزاری',
+              name: 'تعمیر لوازم خانگی گلزاری',
               telephone: '+989350844349',
               url: 'https://neyshabur-repair.ir',
               areaServed: 'نیشابور، خراسان رضوی، ایران',
               description:
-                'تعمیرات تخصصی لوازم خانگی در نیشابور و مناطق تحت پوشش',
+                'تعمیر لوازم خانگی در نیشابور و مناطق تحت پوشش',
               contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: '+989350844349',
@@ -96,7 +96,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              name: 'تعمیرات تخصصی لوازم خانگی گلزاری',
+              name: 'تعمیر لوازم خانگی گلزاری',
               url: 'https://neyshabur-repair.ir',
               inLanguage: 'fa-IR',
             }),

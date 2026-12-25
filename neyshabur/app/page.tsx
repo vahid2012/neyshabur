@@ -33,9 +33,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const metadata: Metadata = {
-  title: 'تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور',
+  title: 'تعمیر لوازم خانگی گلزاری در نیشابور',
   description:
-    'تعمیرات تخصصی لوازم خانگی در نیشابور؛ تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و سایر لوازم خانگی توسط تکنسین‌های متخصص. تماس: 09350844349',
+    'تعمیر لوازم خانگی در نیشابور؛ بررسی مشکل و هماهنگی تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و سایر لوازم خانگی. تماس: 09350844349',
   alternates: { canonical: 'https://neyshabur-repair.ir' },
 };
 
