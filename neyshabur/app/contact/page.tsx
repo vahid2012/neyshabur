@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Phone, Send, CheckCircle } from 'lucide-react';
+import { Phone, Send, MessageCircle } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { siteConfig } from '@/lib/site-config';
@@ -23,7 +23,6 @@ import { useToast } from '@/hooks/use-toast';
 export default function ContactPage() {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -37,52 +36,33 @@ export default function ContactPage() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.phone) {
+    if (!form.name.trim() || !form.phone.trim()) {
       toast({
-        title: 'خطا',
+        title: 'اطلاعات ناقص است',
         description: 'لطفاً نام و شماره تماس را وارد کنید.',
         variant: 'destructive',
       });
       return;
     }
 
-    setSubmitting(true);
+    const message = [
+      'سلام، برای تعمیر لوازم خانگی درخواست دارم.',
+      `نام: ${form.name.trim()}`,
+      `شماره تماس: ${form.phone.trim()}`,
+      form.appliance ? `دستگاه: ${form.appliance}` : '',
+      form.brand ? `برند: ${form.brand}` : '',
+      form.problem ? `شرح مشکل: ${form.problem.trim()}` : '',
+      `روش تماس ترجیحی: ${form.contactMethod}`,
+    ].filter(Boolean).join('\\n');
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-
-      if (response.ok) {
-        setSubmitted(true);
-        toast({
-          title: 'پیام شما ارسال شد',
-          description: 'به‌زودی با شما تماس می‌گیریم.',
-        });
-        setForm({
-          name: '',
-          phone: '',
-          appliance: '',
-          brand: '',
-          problem: '',
-          contactMethod: 'تماس تلفنی',
-        });
-      } else {
-        throw new Error('Failed to submit');
-      }
-    } catch {
-      toast({
-        title: 'خطا در ارسال',
-        description: 'لطفاً مستقیماً تلفن تماس بگیرید.',
-        variant: 'destructive',
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    const whatsappUrl = `https://wa.me/989350844349?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    toast({
+      title: 'درخواست آماده ارسال است',
+      description: 'پیام در واتساپ باز می‌شود؛ برای ثبت درخواست، دکمه ارسال را در واتساپ بزنید.',
+    });
   };
 
   return (
@@ -136,24 +116,7 @@ export default function ContactPage() {
           <div className="rounded-xl border p-6">
             <h2 className="mb-4 text-xl font-bold text-navy">فرم درخواست تعمیر</h2>
 
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center py-12 text-center">
-                <CheckCircle className="mb-4 h-16 w-16 text-green-500" />
-                <h3 className="mb-2 text-lg font-bold text-navy">پیام شما ارسال شد</h3>
-                <p className="text-sm text-muted-foreground">
-                  به‌زودی با شما تماس می‌گیریم. برای تماس فوری:
-                </p>
-                <a
-                  href={siteConfig.phoneUrl}
-                  className="mt-4 flex items-center gap-2 rounded-lg bg-turquoise px-5 py-2.5 font-semibold text-white"
-                >
-                  <Phone className="h-4 w-4" />
-                  تماس فوری گلزاری
-                </a>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
+            <form onSubmit={handleSubmit} className="space-y-4">              <div className="space-y-2">
                   <Label htmlFor="name">نام و نام خانوادگی *</Label>
                   <Input
                     id="name"
@@ -239,14 +202,13 @@ export default function ContactPage() {
                 <Button
                   type="submit"
                   className="w-full bg-turquoise hover:bg-turquoise-dark"
-                  disabled={submitting}
                 >
-                  {submitting ? 'در حال ارسال...' : 'ارسال درخواست'}
-                  <Send className="mr-2 h-4 w-4" />
+                  ارسال درخواست در واتساپ
+                  <MessageCircle className="mr-2 h-4 w-4" />
                 </Button>
 
                 <p className="text-center text-xs text-muted-foreground">
-                  با ارسال این فرم، شما با تماس توسط تیم گلزاری موافقت می‌کنید.
+                  پس از بازشدن واتساپ، پیام را بررسی و دکمه ارسال را بزنید. اطلاعات شما در این سایت ذخیره نمی‌شود.
                 </p>
               </form>
             )}
