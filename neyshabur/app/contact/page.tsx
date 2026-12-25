@@ -28,7 +28,6 @@ export default function ContactPage() {
     appliance: '',
     brand: '',
     problem: '',
-    contactMethod: 'تماس تلفنی',
   });
 
   const handleChange = (field: string, value: string) => {
@@ -53,8 +52,7 @@ export default function ContactPage() {
       form.appliance ? `دستگاه: ${form.appliance}` : '',
       form.brand ? `برند: ${form.brand}` : '',
       form.problem ? `شرح مشکل: ${form.problem.trim()}` : '',
-      `روش تماس ترجیحی: ${form.contactMethod}`,
-    ].filter(Boolean).join('\n');
+    ].filter(Boolean).join('\\n');
 
     const whatsappUrl = `https://wa.me/989350844349?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -87,7 +85,7 @@ export default function ContactPage() {
                 >
                   <Phone className="h-6 w-6 text-turquoise-light" />
                   <div>
-                    <div className="text-xs text-white/70">تماس فوری</div>
+                    <div className="text-xs text-white/70">تماس تلفنی</div>
                     <div className="text-lg font-bold" dir="ltr">{siteConfig.phone}</div>
                   </div>
                 </a>
@@ -95,10 +93,10 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-xl border p-6">
-              <h2 className="mb-3 font-bold text-navy">ساعات کاری</h2>
+              <h2 className="mb-3 font-bold text-navy">هماهنگی زمان خدمات</h2>
               <p className="text-sm text-muted-foreground">
-                خدمات تعمیر در نیشابور در ساعات اداری ارائه می‌شود. برای تعمیرات
-                اضطراری، تماس بگیرید تا در صورت امکان خدمات همان‌روز ارائه دهیم.
+                برای اطلاع از زمان پاسخ‌گویی و هماهنگی بررسی یا تعمیر دستگاه،
+                لطفاً با شماره تماس بالا هماهنگ کنید.
               </p>
             </div>
 
@@ -116,101 +114,85 @@ export default function ContactPage() {
             <h2 className="mb-4 text-xl font-bold text-navy">فرم درخواست تعمیر</h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">نام و نام خانوادگی *</Label>
-                  <Input
-                    id="name"
-                    value={form.name}
-                    onChange={(e) => handleChange('name', e.target.value)}
-                    placeholder="نام خود را وارد کنید"
-                    required
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="name">نام و نام خانوادگی *</Label>
+                <Input
+                  id="name"
+                  value={form.name}
+                  onChange={(e) => handleChange('name', e.target.value)}
+                  placeholder="نام خود را وارد کنید"
+                  required
+                />
+              </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="phone">شماره تماس *</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    value={form.phone}
-                    onChange={(e) => handleChange('phone', e.target.value)}
-                    placeholder="09xxxxxxxxx"
-                    required
-                    dir="ltr"
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="phone">شماره تماس *</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => handleChange('phone', e.target.value)}
+                  placeholder="09xxxxxxxxx"
+                  required
+                  dir="ltr"
+                />
+              </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="appliance">نوع دستگاه</Label>
-                  <Select onValueChange={(v) => handleChange('appliance', v)}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="انتخاب کنید" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {services.map((s) => (
-                        <SelectItem key={s.slug} value={s.shortTitle}>
-                          {s.shortTitle}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="appliance">نوع دستگاه</Label>
+                <Select onValueChange={(v) => handleChange('appliance', v)}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="انتخاب کنید" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {services.map((s) => (
+                      <SelectItem key={s.slug} value={s.shortTitle}>
+                        {s.shortTitle}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="brand">برند دستگاه</Label>
-                  <Select onValueChange={(v) => handleChange('brand', v)}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="انتخاب کنید" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {brands.map((b) => (
-                        <SelectItem key={b.slug} value={b.nameFa}>
-                          {b.nameFa}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="brand">برند دستگاه</Label>
+                <Select onValueChange={(v) => handleChange('brand', v)}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="انتخاب کنید" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {brands.map((b) => (
+                      <SelectItem key={b.slug} value={b.nameFa}>
+                        {b.nameFa}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="problem">شرح مشکل</Label>
-                  <Textarea
-                    id="problem"
-                    value={form.problem}
-                    onChange={(e) => handleChange('problem', e.target.value)}
-                    placeholder="مشکل دستگاه را شرح دهید"
-                    rows={3}
-                  />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="problem">شرح مشکل</Label>
+                <Textarea
+                  id="problem"
+                  value={form.problem}
+                  onChange={(e) => handleChange('problem', e.target.value)}
+                  placeholder="مشکل دستگاه را شرح دهید"
+                  rows={3}
+                />
+              </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="contactMethod">روش تماس ترجیحی</Label>
-                  <Select
-                    value={form.contactMethod}
-                    onValueChange={(v) => handleChange('contactMethod', v)}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="تماس تلفنی">تماس تلفنی</SelectItem>
-                      <SelectItem value="پیامک">پیامک</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+              <Button
+                type="submit"
+                className="w-full bg-turquoise hover:bg-turquoise-dark"
+              >
+                ارسال درخواست در واتساپ
+                <MessageCircle className="mr-2 h-4 w-4" />
+              </Button>
 
-                <Button
-                  type="submit"
-                  className="w-full bg-turquoise hover:bg-turquoise-dark"
-                >
-                  ارسال درخواست در واتساپ
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                </Button>
-
-                <p className="text-center text-xs text-muted-foreground">
-                  پس از بازشدن واتساپ، پیام را بررسی و دکمه ارسال را بزنید. اطلاعات شما در این سایت ذخیره نمی‌شود.
-                </p>
-              </form>
+              <p className="text-center text-xs text-muted-foreground">
+                پس از بازشدن واتساپ، پیام را بررسی و دکمه ارسال را بزنید. اطلاعات شما در این سایت ذخیره نمی‌شود.
+              </p>
+            </form>
           </div>
         </div>
       </div>
