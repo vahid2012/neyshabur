@@ -81,7 +81,6 @@ export default function RootLayout({
               areaServed: 'نیشابور، خراسان رضوی، ایران',
               description:
                 'تعمیرات تخصصی لوازم خانگی در نیشابور و مناطق تحت پوشش',
-              priceRange: '$$',
               contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: '+989350844349',
