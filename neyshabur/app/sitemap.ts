@@ -22,14 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
     url: `${base}/services/${s.slug}`,
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
   const brandPages: MetadataRoute.Sitemap = brands.map((b) => ({
     url: `${base}/brands/${b.slug}`,
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.75,
   }));
@@ -38,8 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((a) => a.verified)
     .map((a) => ({
       url: `${base}/areas/${a.slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly',
+        changeFrequency: 'monthly',
       priority: 0.7,
     }));
 
