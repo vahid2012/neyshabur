@@ -111,7 +111,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                 <Image
                   src={siteImages.heroRepair}
-                  alt="تعمیرکار متخصص لوازم خانگی در حال کار"
+                  alt="تصویرسازی خدمات تعمیر لوازم خانگی گلزاری در نیشابور"
                   width={600}
                   height={500}
                   priority
