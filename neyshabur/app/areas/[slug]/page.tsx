@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Phone, ChevronLeft, MapPin, CheckCircle } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ContactCTA } from '@/components/contact-cta';
 import { serviceAreas } from '@/lib/areas';
 import { services } from '@/lib/services';
 import { siteConfig } from '@/lib/site-config';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Image from 'next/image';
 import { siteImages } from '@/lib/images';
 
