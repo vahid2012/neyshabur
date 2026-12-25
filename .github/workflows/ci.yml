@@ -1,6 +1,8 @@
 name: CI
 
 on:
+  push:
+    branches: [seo/technical-content-cleanup]
   pull_request:
     branches: [main]
     paths:
