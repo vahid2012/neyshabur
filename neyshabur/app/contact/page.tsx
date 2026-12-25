@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Phone, Send, MessageCircle } from 'lucide-react';
+import { Phone, MessageCircle } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { siteConfig } from '@/lib/site-config';
@@ -22,7 +22,6 @@ import { useToast } from '@/hooks/use-toast';
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -116,7 +115,8 @@ export default function ContactPage() {
           <div className="rounded-xl border p-6">
             <h2 className="mb-4 text-xl font-bold text-navy">فرم درخواست تعمیر</h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">              <div className="space-y-2">
+            <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-2">
                   <Label htmlFor="name">نام و نام خانوادگی *</Label>
                   <Input
                     id="name"
@@ -211,7 +211,6 @@ export default function ContactPage() {
                   پس از بازشدن واتساپ، پیام را بررسی و دکمه ارسال را بزنید. اطلاعات شما در این سایت ذخیره نمی‌شود.
                 </p>
               </form>
-            )}
           </div>
         </div>
       </div>
