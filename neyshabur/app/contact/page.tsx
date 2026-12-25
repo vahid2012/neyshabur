@@ -54,7 +54,7 @@ export default function ContactPage() {
       form.brand ? `برند: ${form.brand}` : '',
       form.problem ? `شرح مشکل: ${form.problem.trim()}` : '',
       `روش تماس ترجیحی: ${form.contactMethod}`,
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
 
     const whatsappUrl = `https://wa.me/989350844349?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
