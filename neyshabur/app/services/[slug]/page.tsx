@@ -59,10 +59,7 @@ export default function ServicePage({ params }: Props) {
     name: service.title,
     description: service.description,
     provider: {
-      '@type': 'LocalBusiness',
-      name: siteConfig.name,
-      telephone: siteConfig.phoneIntl,
-      areaServed: 'نیشابور',
+      '@id': `${siteConfig.url}/#localbusiness`,
     },
     serviceType: 'تعمیر لوازم خانگی',
   };
