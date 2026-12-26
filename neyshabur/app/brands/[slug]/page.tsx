@@ -76,10 +76,7 @@ export default function BrandPage({ params }: Props) {
     name: `تعمیرات تخصصی لوازم خانگی ${brand.nameFa} در نیشابور`,
     description: brand.description,
     provider: {
-      '@type': 'LocalBusiness',
-      name: siteConfig.name,
-      telephone: siteConfig.phoneIntl,
-      areaServed: 'نیشابور',
+      '@id': `${siteConfig.url}/#localbusiness`,
     },
     brand: { '@type': 'Brand', name: brand.nameEn },
   };
