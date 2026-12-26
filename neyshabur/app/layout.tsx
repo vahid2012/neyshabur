@@ -75,17 +75,25 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
+              '@id': 'https://neyshabur-repair.ir/#localbusiness',
               name: 'تعمیر لوازم خانگی گلزاری',
               telephone: '+989350844349',
               url: 'https://neyshabur-repair.ir',
-              areaServed: 'نیشابور، خراسان رضوی، ایران',
+              areaServed: {
+                '@type': 'City',
+                name: 'نیشابور',
+                containedInPlace: {
+                  '@type': 'AdministrativeArea',
+                  name: 'خراسان رضوی',
+                },
+              },
               description:
                 'تعمیر لوازم خانگی در نیشابور و مناطق تحت پوشش',
               contactPoint: {
                 '@type': 'ContactPoint',
                 telephone: '+989350844349',
                 contactType: 'customer service',
-                availableLanguage: ['Persian'],
+                availableLanguage: ['fa-IR'],
               },
             }),
           }}
@@ -99,6 +107,7 @@ export default function RootLayout({
               name: 'تعمیر لوازم خانگی گلزاری',
               url: 'https://neyshabur-repair.ir',
               inLanguage: 'fa-IR',
+              publisher: { '@id': 'https://neyshabur-repair.ir/#localbusiness' },
             }),
           }}
         />
