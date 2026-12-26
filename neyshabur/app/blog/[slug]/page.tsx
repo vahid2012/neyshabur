@@ -74,6 +74,12 @@ export default function BlogPostPage({ params }: Props) {
   };
 
   const renderContent = () => {
+    const renderInline = (value: string): React.ReactNode =>
+      value.split(/(\\*\\*.*?\\*\\*)/g).map((part, index) =>
+        part.startsWith('**') && part.endsWith('**')
+          ? <strong key={index}>{part.slice(2, -2)}</strong>
+          : part
+      );
     const lines = post.content.split('\n');
     const elements: React.ReactNode[] = [];
 
@@ -88,11 +94,11 @@ export default function BlogPostPage({ params }: Props) {
         );
       } else if (line.match(/^\d+\.\s/)) {
         elements.push(
-          <li key={i} className="mb-2 list-decimal pr-6 text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.replace(/^\d+\.\s/, '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+          <li key={i} className="mb-2 list-decimal pr-6 text-muted-foreground">{renderInline(line.replace(/^\d+\.\s/, ''))}</li>
         );
       } else if (line.trim()) {
         elements.push(
-          <p key={i} className="mb-4 leading-loose text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+          <p key={i} className="mb-4 leading-loose text-muted-foreground">{renderInline(line)}</p>
         );
       }
     });
