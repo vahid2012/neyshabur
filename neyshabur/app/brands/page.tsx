@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 export const metadata: Metadata = {
   title: 'تعمیرات تخصصی برندهای لوازم خانگی در نیشابور',
   description:
-    'فهرست برندهای لوازم خانگی که توسط مرکز تعمیرات گلزاری در نیشابور تعمیر می‌شوند. تعمیرات سامسونگ، ال جی، بوش، دوو، اسنوا و سایر برندها.',
+    'فهرست برندها و گروه دستگاه‌های مرتبط؛ امکان پذیرش هر مدل برای تعمیر لوازم خانگی در نیشابور پس از بررسی اولیه تأیید می‌شود.',
   alternates: { canonical: 'https://neyshabur-repair.ir/brands' },
 };
 
@@ -28,7 +28,7 @@ export default function BrandsPage() {
             برای بررسی امکان پذیرش دستگاه، نام مدل و شرح ایراد را هنگام تماس اعلام کنید؛
             امکان سرویس هر مدل پس از بررسی اولیه تأیید می‌شود.
           </p>
-          <p className="mt-2 text-sm text-amber-600">
+          <p className="mt-2 text-sm text-amber-800">
             توجه: گلزاری مجموعه‌ای مستقل است و نمایندگی رسمی برندهای فهرست‌شده نیست.
           </p>
         </div>

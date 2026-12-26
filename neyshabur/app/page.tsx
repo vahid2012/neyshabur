@@ -25,7 +25,7 @@ import { SiteLayout } from '@/components/site-layout';
 import { ContactCTA } from '@/components/contact-cta';
 import { services } from '@/lib/services';
 import { brands } from '@/lib/brands';
-import { serviceAreas, verifiedAreas } from '@/lib/areas';
+import { verifiedAreas } from '@/lib/areas';
 import { blogPosts } from '@/lib/blog-posts';
 import { siteConfig, faqs } from '@/lib/site-config';
 import { serviceImageMap, blogImageMap, siteImages } from '@/lib/images';
@@ -72,8 +72,8 @@ const features = [
   },
   {
     icon: Wrench,
-    title: 'عیب‌یابی تخصصی',
-    desc: 'بررسی علت خرابی پیش از پیشنهاد تعمیر',
+    title: 'پذیرش پس از بررسی',
+    desc: 'امکان پذیرش دستگاه پس از بررسی اولیه مشخص می‌شود',
   },
 ];
 
@@ -87,10 +87,10 @@ export default function HomePage() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm">
                 <MapPin className="h-4 w-4" />
-                خدماتی مطمئن در نیشابور و مناطق تحت پوشش
+                خدمات تعمیر لوازم خانگی در نیشابور
               </div>
               <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-                تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور
+                تعمیر لوازم خانگی گلزاری در نیشابور
               </h1>
               <p className="text-lg leading-relaxed text-white/90">
                 خدمات تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
@@ -120,7 +120,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent" />
                 <div className="absolute bottom-4 right-4 left-4 rounded-xl bg-white/95 p-4 backdrop-blur">
                   <p className="text-sm font-bold text-navy">خدمات تعمیر لوازم خانگی</p>
-                  <p className="text-xs text-muted-foreground">نیشابور و مناطق تحت پوشش</p>
+                  <p className="text-xs text-muted-foreground">نیشابور</p>
                 </div>
               </div>
             </div>
@@ -198,9 +198,9 @@ export default function HomePage() {
       <section className="bg-muted/50 py-12">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-8 text-center">
-            <h2 className="text-3xl font-bold text-navy">برندهای تحت پوشش</h2>
+            <h2 className="text-3xl font-bold text-navy">برندهای قابل بررسی</h2>
             <p className="mt-2 text-muted-foreground">
-              تعمیرات تخصصی لوازم خانگی برندهای معتبر در نیشابور
+              امکان پذیرش هر مدل پس از بررسی اولیه تأیید می‌شود؛ گلزاری نمایندگی رسمی برندها نیست.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
@@ -231,13 +231,13 @@ export default function HomePage() {
       {/* Service Areas */}
       <section className="mx-auto max-w-7xl px-4 py-12">
         <div className="mb-8 text-center">
-          <h2 className="text-3xl font-bold text-navy">مناطق تحت پوشش</h2>
+          <h2 className="text-3xl font-bold text-navy">محدوده ارائه خدمات</h2>
           <p className="mt-2 text-muted-foreground">
-            نیشابور و مناطق اطراف؛ امکان سرویس‌دهی خارج از شهر پس از هماهنگی تأیید می‌شود
+            خدمات در شهر نیشابور ارائه می‌شود؛ برای مناطق اطراف پیش از ثبت درخواست تماس بگیرید.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceAreas.map((area) => (
+          {verifiedAreas.map((area) => (
             <Link
               key={area.slug}
               href={area.verified ? `/areas/${area.slug}` : '/areas'}

@@ -4,13 +4,13 @@ import { MapPin, Phone } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ContactCTA } from '@/components/contact-cta';
-import { serviceAreas } from '@/lib/areas';
+import { verifiedAreas } from '@/lib/areas';
 import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'مناطق تحت پوشش خدمات تعمیرات گلزاری در نیشابور',
+  title: 'محدوده ارائه خدمات تعمیر لوازم خانگی در نیشابور',
   description:
-    'فهرست مناطقی که خدمات تعمیر لوازم خانگی گلزاری در آن‌ها ارائه می‌شود. تعمیر در نیشابور و مناطق تحت پوشش.',
+    'محدوده تأییدشده خدمات تعمیر لوازم خانگی گلزاری در شهر نیشابور؛ برای مناطق اطراف پیش از ثبت درخواست تماس بگیرید.',
   alternates: { canonical: 'https://neyshabur-repair.ir/areas' },
 };
 
@@ -21,19 +21,19 @@ export default function AreasPage() {
         <div className="mx-auto max-w-7xl px-4">
           <Breadcrumbs items={[{ name: 'خانه', href: '/' }, { name: 'مناطق تحت پوشش' }]} />
           <h1 className="mt-4 text-3xl font-bold text-navy">
-            مناطق تحت پوشش خدمات تعمیرات گلزاری
+            محدوده ارائه خدمات تعمیر لوازم خانگی گلزاری
           </h1>
           <p className="mt-2 max-w-3xl text-muted-foreground">
-            مرکز تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور و مناطق تحت پوشش
-            خدمات ارائه می‌دهد. در ادامه فهرست مناطق تحت پوشش را مشاهده می‌کنید.
-            برای مناطقی که در حال تأیید هستند، پیش از رزرو تماس بگیرید.
+            خدمات تعمیر لوازم خانگی گلزاری در شهر نیشابور ارائه می‌شود.
+            پوشش مناطق اطراف هنوز برای همه محدوده‌ها تأیید نشده است؛
+            پیش از ثبت درخواست، امکان ارائه خدمت در منطقه خود را تلفنی بررسی کنید.
           </p>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-12">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {serviceAreas.map((area) => (
+          {verifiedAreas.map((area) => (
             <div
               key={area.slug}
               className="rounded-xl border p-6 transition hover:shadow-md"
@@ -60,7 +60,7 @@ export default function AreasPage() {
                   اطلاعات بیشتر →
                 </Link>
               ) : (
-                <p className="text-xs text-amber-600">
+                <p className="text-xs text-amber-800">
                   برای تأیید پوشش این منطقه، تماس بگیرید.
                 </p>
               )}

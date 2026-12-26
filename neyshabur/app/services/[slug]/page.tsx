@@ -164,7 +164,7 @@ export default function ServicePage({ params }: Props) {
             className="flex items-center gap-2 rounded-lg bg-turquoise px-5 py-2.5 font-semibold text-white transition hover:bg-turquoise-dark"
           >
             <Phone className="h-4 w-4" />
-            تماس فوری گلزاری
+            تماس با گلزاری
           </a>
         </div>
 
@@ -274,7 +274,7 @@ export default function ServicePage({ params }: Props) {
 
         <ContactCTA
           title={`${service.shortTitle} شما نیاز به تعمیر دارد؟`}
-          description="همین حالا تماس بگیرید تا تکنسین متخصص ما به شما کمک کند."
+          description="برای بررسی امکان ارائه خدمت، مدل دستگاه و شرح ایراد را هنگام تماس اعلام کنید."
         />
       </article>
     </SiteLayout>
