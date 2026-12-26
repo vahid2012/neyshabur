@@ -46,19 +46,31 @@ export default function BlogPostPage({ params }: Props) {
   const fallbackPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const postsToShow = relatedPosts.length > 0 ? relatedPosts : fallbackPosts;
 
+  const relatedServiceSlugs: Record<string, string[]> = {
+    'یخچال و فریزر': ['repair-fridge-freezer'],
+    'لباسشویی': ['repair-washing-machine'],
+    'ظرفشویی': ['repair-dishwasher'],
+    'تلویزیون': ['repair-tv'],
+    'کولر گازی': ['repair-air-conditioner'],
+    'ایمنی': ['repair-small-appliances', 'repair-stove-oven', 'repair-microwave'],
+    'راهنمای خرید': ['repair-all-home-appliances'],
+  };
+  const preferredSlugs = relatedServiceSlugs[post.category] ?? ['repair-all-home-appliances'];
+  const relatedServices = preferredSlugs
+    .map((slug) => services.find((service) => service.slug === slug))
+    .filter((service): service is (typeof services)[number] => Boolean(service));
+
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.updated,
-    author: { '@type': 'Person', name: post.author },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      telephone: siteConfig.phoneIntl,
-    },
+    mainEntityOfPage: `https://neyshabur-repair.ir/blog/${post.slug}`,
+    inLanguage: 'fa-IR',
+    author: { '@type': 'Organization', name: post.author, url: siteConfig.url },
+    publisher: { '@id': `${siteConfig.url}/#localbusiness` },
   };
 
   const renderContent = () => {
@@ -172,9 +184,9 @@ export default function BlogPostPage({ params }: Props) {
 
         {/* Related Services */}
         <section className="my-8">
-          <h2 className="mb-4 text-2xl font-bold text-navy">خدمات مرتبط</h2>
+          <h2 className="mb-4 text-2xl font-bold text-navy">خدمات مرتبط با این مقاله</h2>
           <div className="flex flex-wrap gap-2">
-            {services.slice(0, 6).map((s) => (
+            {relatedServices.map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
