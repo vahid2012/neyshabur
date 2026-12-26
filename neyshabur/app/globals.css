@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
 
 :root {
   --foreground-rgb: 15, 23, 42;
@@ -91,8 +90,9 @@
   .bg-navy {
     background-color: hsl(var(--navy));
   }
+  /* Darker text tone keeps turquoise links readable on white backgrounds (WCAG AA). */
   .text-turquoise {
-    color: hsl(var(--turquoise));
+    color: hsl(174 72% 30%);
   }
   .bg-turquoise {
     background-color: hsl(var(--turquoise));
@@ -103,8 +103,9 @@
   .gradient-turquoise {
     background: linear-gradient(135deg, hsl(174 72% 40%) 0%, hsl(174 60% 45%) 100%);
   }
+  /* Keep white CTA copy readable across the full gradient (WCAG AA target). */
   .gradient-hero {
-    background: linear-gradient(135deg, hsl(213 94% 22%) 0%, hsl(213 60% 28%) 50%, hsl(174 72% 35%) 100%);
+    background: linear-gradient(135deg, hsl(213 94% 22%) 0%, hsl(213 60% 28%) 50%, hsl(174 72% 25%) 100%);
   }
   .prose-persian p {
     line-height: 2;
@@ -135,7 +136,7 @@
     margin-bottom: 0.5rem;
   }
   .prose-persian a {
-    color: hsl(var(--turquoise));
+    color: hsl(174 72% 30%);
     text-decoration: underline;
     font-weight: 500;
   }

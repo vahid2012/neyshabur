@@ -8,8 +8,6 @@ import { ContactCTA } from '@/components/contact-cta';
 import { brands, Brand } from '@/lib/brands';
 import { services } from '@/lib/services';
 import { siteConfig } from '@/lib/site-config';
-import Image from 'next/image';
-import { brandImageMap } from '@/lib/images';
 
 type Props = { params: { slug: string } };
 
@@ -70,6 +68,16 @@ export default function BrandPage({ params }: Props) {
   );
   const servicesToShow = brandServices;
 
+  const faqSchema = brand.faqs.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: brand.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  } : null;
+
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -128,6 +136,7 @@ export default function BrandPage({ params }: Props) {
   return (
     <SiteLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
 
       <div className="bg-muted/30 py-8">
         <div className="mx-auto max-w-7xl px-4">
@@ -147,24 +156,10 @@ export default function BrandPage({ params }: Props) {
         </h1>
         <p className="mb-6 text-lg text-muted-foreground">{brand.description}</p>
 
-        {brandImageMap[brand.slug] && (
-          <div className="relative mb-8 h-64 overflow-hidden rounded-xl sm:h-80">
-            <Image
-              src={brandImageMap[brand.slug]}
-              alt={`تعمیر لوازم خانگی ${brand.nameFa}`}
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-        )}
-
         <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
           <Info className="h-5 w-5 shrink-0 text-amber-600" />
           <p className="text-sm text-amber-800">
-            توجه: ما نمایندگی رسمی برند {brand.nameFa} نیستیم. این خدمات تعمیرات
-            تخصصی توسط تکنسین‌های متخصص گلزاری انجام می‌شود و هیچ ارتباطی با
-            شرکت {brand.nameEn} ندارد.
+            توجه: گلزاری یک مجموعه مستقل تعمیرات است و نمایندگی رسمی برند {brand.nameFa} نیست. این صفحه صرفاً برای معرفی خدمات تعمیر مستقل است و ارتباطی با شرکت {brand.nameEn} ندارد.
           </p>
         </div>
 
@@ -187,6 +182,20 @@ export default function BrandPage({ params }: Props) {
         </div>
 
         <div className="prose-persian max-w-none">{renderContent()}</div>
+
+        {brand.faqs.length > 0 && (
+          <section className="my-10" aria-labelledby="brand-faq-heading">
+            <h2 id="brand-faq-heading" className="mb-5 text-2xl font-bold text-navy">پرسش‌های متداول درباره تعمیر {brand.nameFa}</h2>
+            <div className="space-y-4">
+              {brand.faqs.map((faq, index) => (
+                <details key={`${brand.slug}-faq-${index}`} className="rounded-lg border p-4">
+                  <summary className="cursor-pointer font-semibold text-navy">{faq.q}</summary>
+                  <p className="mt-3 leading-loose text-muted-foreground">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Related Services */}
         {servicesToShow.length > 0 && <section className="my-8">
@@ -225,7 +234,7 @@ export default function BrandPage({ params }: Props) {
 
         <ContactCTA
           title={`لوازم خانگی ${brand.nameFa} شما نیاز به تعمیر دارد؟`}
-          description="همین حالا تماس بگیرید تا تکنسین متخصص ما به شما کمک کند."
+          description="برای بررسی امکان سرویس، مدل دستگاه و نشانه خرابی را هنگام تماس اعلام کنید."
         />
       </article>
     </SiteLayout>

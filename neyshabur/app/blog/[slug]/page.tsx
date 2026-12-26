@@ -46,22 +46,40 @@ export default function BlogPostPage({ params }: Props) {
   const fallbackPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const postsToShow = relatedPosts.length > 0 ? relatedPosts : fallbackPosts;
 
+  const relatedServiceSlugs: Record<string, string[]> = {
+    'یخچال و فریزر': ['repair-fridge-freezer'],
+    'لباسشویی': ['repair-washing-machine'],
+    'ظرفشویی': ['repair-dishwasher'],
+    'تلویزیون': ['repair-tv'],
+    'کولر گازی': ['repair-air-conditioner'],
+    'ایمنی': ['repair-small-appliances', 'repair-stove-oven', 'repair-microwave'],
+    'راهنمای خرید': ['repair-all-home-appliances'],
+  };
+  const preferredSlugs = relatedServiceSlugs[post.category] ?? ['repair-all-home-appliances'];
+  const relatedServices = preferredSlugs
+    .map((slug) => services.find((service) => service.slug === slug))
+    .filter((service): service is (typeof services)[number] => Boolean(service));
+
   const articleSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
     dateModified: post.updated,
-    author: { '@type': 'Person', name: post.author },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      telephone: siteConfig.phoneIntl,
-    },
+    mainEntityOfPage: `https://neyshabur-repair.ir/blog/${post.slug}`,
+    inLanguage: 'fa-IR',
+    author: { '@type': 'Organization', name: post.author, url: siteConfig.url },
+    publisher: { '@id': `${siteConfig.url}/#localbusiness` },
   };
 
   const renderContent = () => {
+    const renderInline = (value: string): React.ReactNode =>
+      value.split(/(\\*\\*.*?\\*\\*)/g).map((part, index) =>
+        part.startsWith('**') && part.endsWith('**')
+          ? <strong key={index}>{part.slice(2, -2)}</strong>
+          : part
+      );
     const lines = post.content.split('\n');
     const elements: React.ReactNode[] = [];
 
@@ -76,33 +94,46 @@ export default function BlogPostPage({ params }: Props) {
         );
       } else if (line.match(/^\d+\.\s/)) {
         elements.push(
-          <li key={i} className="mb-2 list-decimal pr-6 text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.replace(/^\d+\.\s/, '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+          <li key={i} className="mb-2 list-decimal pr-6 text-muted-foreground">{renderInline(line.replace(/^\d+\.\s/, ''))}</li>
         );
       } else if (line.trim()) {
         elements.push(
-          <p key={i} className="mb-4 leading-loose text-muted-foreground" dangerouslySetInnerHTML={{ __html: line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+          <p key={i} className="mb-4 leading-loose text-muted-foreground">{renderInline(line)}</p>
         );
       }
     });
 
-    // Wrap consecutive list items in ul
+    // Preserve ordered and unordered list semantics in the rendered article.
     const result: React.ReactNode[] = [];
     let listBuffer: React.ReactNode[] = [];
+    let listType: 'ul' | 'ol' | null = null;
+
+    const flushList = (key: string) => {
+      if (listBuffer.length === 0 || !listType) return;
+      const ListTag = listType;
+      result.push(<ListTag key={key} className="mb-4 space-y-1 pr-4">{listBuffer}</ListTag>);
+      listBuffer = [];
+      listType = null;
+    };
 
     elements.forEach((el, i) => {
-      if (el && typeof el === 'object' && 'props' in el && el.props.className?.includes('list-')) {
+      const className = el && typeof el === 'object' && 'props' in el ? el.props.className : '';
+      const nextListType = className?.includes('list-decimal')
+        ? 'ol'
+        : className?.includes('list-disc')
+          ? 'ul'
+          : null;
+
+      if (nextListType) {
+        if (listType && listType !== nextListType) flushList(`list-${i}`);
+        listType = nextListType;
         listBuffer.push(el);
       } else {
-        if (listBuffer.length > 0) {
-          result.push(<ul key={`ul-${i}`} className="mb-4 space-y-1 pr-4">{listBuffer}</ul>);
-          listBuffer = [];
-        }
+        flushList(`list-${i}`);
         result.push(el);
       }
     });
-    if (listBuffer.length > 0) {
-      result.push(<ul key="ul-end" className="mb-4 space-y-1 pr-4">{listBuffer}</ul>);
-    }
+    flushList('list-end');
     return result;
   };
 
@@ -172,9 +203,9 @@ export default function BlogPostPage({ params }: Props) {
 
         {/* Related Services */}
         <section className="my-8">
-          <h2 className="mb-4 text-2xl font-bold text-navy">خدمات مرتبط</h2>
+          <h2 className="mb-4 text-2xl font-bold text-navy">خدمات مرتبط با این مقاله</h2>
           <div className="flex flex-wrap gap-2">
-            {services.slice(0, 6).map((s) => (
+            {relatedServices.map((s) => (
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}

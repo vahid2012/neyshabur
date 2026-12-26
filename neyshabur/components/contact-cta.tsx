@@ -4,7 +4,7 @@ import { siteConfig } from '@/lib/site-config';
 
 export function ContactCTA({
   title = 'برای تعمیر لوازم خانگی خود نیاز به کمک دارید؟',
-  description = 'همین حالا تماس بگیرید تا تکنسین متخصص ما به شما کمک کند.',
+  description = 'برای بررسی امکان سرویس، مدل دستگاه و شرح ایراد را هنگام تماس اعلام کنید.',
 }: {
   title?: string;
   description?: string;
