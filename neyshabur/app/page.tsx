@@ -93,7 +93,7 @@ export default function HomePage() {
                 تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور
               </h1>
               <p className="text-lg leading-relaxed text-white/90">
-                مرکز تخصصی تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
+                خدمات تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
                 اجاق گاز و سایر لوازم خانگی در نیشابور. بررسی مشکل، اعلام هزینه
                 پیش از تعمیر و هماهنگی خدمات.
               </p>
@@ -103,7 +103,7 @@ export default function HomePage() {
                   className="flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-bold text-navy shadow-lg transition hover:scale-105"
                 >
                   <Phone className="h-5 w-5" />
-                  تماس فوری گلزاری
+                  تماس با گلزاری
                 </a>
               </div>
             </div>
