@@ -129,7 +129,10 @@ export default function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="mx-auto max-w-7xl px-4 py-12">
+      <section className="mx-auto max-w-7xl px-4 py-12" aria-labelledby="home-features-heading">
+        <h2 id="home-features-heading" className="mb-6 text-center text-2xl font-bold text-navy">
+          مزیت‌های خدمات گلزاری
+        </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
             <Card key={f.title} className="border-turquoise/20 text-center">
