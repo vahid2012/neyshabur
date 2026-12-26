@@ -60,7 +60,7 @@ export default function AreasPage() {
                   اطلاعات بیشتر →
                 </Link>
               ) : (
-                <p className="text-xs text-amber-600">
+                <p className="text-xs text-amber-800">
                   برای تأیید پوشش این منطقه، تماس بگیرید.
                 </p>
               )}
