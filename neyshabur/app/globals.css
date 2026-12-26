@@ -91,8 +91,9 @@
   .bg-navy {
     background-color: hsl(var(--navy));
   }
+  /* Darker text tone keeps turquoise links readable on white backgrounds (WCAG AA). */
   .text-turquoise {
-    color: hsl(var(--turquoise));
+    color: hsl(174 72% 30%);
   }
   .bg-turquoise {
     background-color: hsl(var(--turquoise));
@@ -135,7 +136,7 @@
     margin-bottom: 0.5rem;
   }
   .prose-persian a {
-    color: hsl(var(--turquoise));
+    color: hsl(174 72% 30%);
     text-decoration: underline;
     font-weight: 500;
   }
