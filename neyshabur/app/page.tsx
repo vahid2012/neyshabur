@@ -72,8 +72,8 @@ const features = [
   },
   {
     icon: Wrench,
-    title: 'هماهنگی پیش از تعمیر',
-    desc: 'شرح مشکل و هماهنگی مراحل بعدی پیش از شروع کار',
+    title: 'پذیرش پس از بررسی',
+    desc: 'امکان پذیرش دستگاه پس از بررسی اولیه مشخص می‌شود',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function HomePage() {
                 خدمات تعمیر لوازم خانگی در نیشابور
               </div>
               <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-                تعمیرات تخصصی لوازم خانگی گلزاری در نیشابور
+                تعمیر لوازم خانگی گلزاری در نیشابور
               </h1>
               <p className="text-lg leading-relaxed text-white/90">
                 خدمات تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
