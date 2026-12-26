@@ -103,24 +103,37 @@ export default function BlogPostPage({ params }: Props) {
       }
     });
 
-    // Wrap consecutive list items in ul
+    // Preserve ordered and unordered list semantics in the rendered article.
     const result: React.ReactNode[] = [];
     let listBuffer: React.ReactNode[] = [];
+    let listType: 'ul' | 'ol' | null = null;
+
+    const flushList = (key: string) => {
+      if (listBuffer.length === 0 || !listType) return;
+      const ListTag = listType;
+      result.push(<ListTag key={key} className="mb-4 space-y-1 pr-4">{listBuffer}</ListTag>);
+      listBuffer = [];
+      listType = null;
+    };
 
     elements.forEach((el, i) => {
-      if (el && typeof el === 'object' && 'props' in el && el.props.className?.includes('list-')) {
+      const className = el && typeof el === 'object' && 'props' in el ? el.props.className : '';
+      const nextListType = className?.includes('list-decimal')
+        ? 'ol'
+        : className?.includes('list-disc')
+          ? 'ul'
+          : null;
+
+      if (nextListType) {
+        if (listType && listType !== nextListType) flushList(`list-${i}`);
+        listType = nextListType;
         listBuffer.push(el);
       } else {
-        if (listBuffer.length > 0) {
-          result.push(<ul key={`ul-${i}`} className="mb-4 space-y-1 pr-4">{listBuffer}</ul>);
-          listBuffer = [];
-        }
+        flushList(`list-${i}`);
         result.push(el);
       }
     });
-    if (listBuffer.length > 0) {
-      result.push(<ul key="ul-end" className="mb-4 space-y-1 pr-4">{listBuffer}</ul>);
-    }
+    flushList('list-end');
     return result;
   };
 
