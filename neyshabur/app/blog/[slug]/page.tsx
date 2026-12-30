@@ -185,6 +185,24 @@ export default function BlogPostPage({ params }: Props) {
           {post.excerpt}
         </p>
 
+        {post.slug === 'dishwasher-error-codes' && (
+          <div className="mb-7 rounded-xl border border-turquoise/30 bg-muted/40 p-5">
+            <h2 className="mb-2 text-lg font-bold text-navy">تعمیر ظرفشویی در نیشابور</h2>
+            <p className="mb-3 leading-7 text-muted-foreground">
+              اگر ارور ظرفشویی پس از بررسی دفترچه باقی مانده است، برای هماهنگی بررسی دستگاه در محل،
+              برند، مدل و کد خطا را تلفنی اعلام کنید.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <a href={siteConfig.phoneUrl} className="inline-flex items-center gap-2 rounded-lg bg-turquoise px-5 py-2.5 font-semibold text-white">
+                <Phone className="h-4 w-4" /> تماس با گلزاری: {siteConfig.phone}
+              </a>
+              <Link href="/services/repair-dishwasher" className="font-semibold text-turquoise hover:underline">
+                جزئیات خدمات تعمیر ظرفشویی
+              </Link>
+            </div>
+          </div>
+        )}
+
         <div className="prose-persian max-w-none">{renderContent()}</div>
 
         {/* CTA */}
