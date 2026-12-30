@@ -60,6 +60,33 @@ export default function BlogPostPage({ params }: Props) {
     .map((slug) => services.find((service) => service.slug === slug))
     .filter((service): service is (typeof services)[number] => Boolean(service));
 
+  const earlyCallout = {
+    'why-fridge-not-cooling': {
+      title: 'تعمیر یخچال در نیشابور',
+      description: 'اگر یخچال یا فریزر به‌اندازه کافی خنک نمی‌کند و بررسی‌های ساده مشکل را برطرف نکرده است، برای هماهنگی بررسی در محل تماس بگیرید. برند، مدل و وضعیت سرمای فریزر را اعلام کنید.',
+      service: 'repair-fridge-freezer',
+      link: 'جزئیات تعمیر یخچال و فریزر',
+    },
+    'washing-machine-not-draining': {
+      title: 'تعمیر لباسشویی در نیشابور',
+      description: 'اگر آب لباسشویی تخلیه نمی‌شود یا خطا پس از بررسی فیلتر و شلنگ باقی مانده است، برای هماهنگی بررسی دستگاه تماس بگیرید. برند، مدل و کد خطا را اعلام کنید.',
+      service: 'repair-washing-machine',
+      link: 'جزئیات تعمیر لباسشویی',
+    },
+    'washing-machine-vibration': {
+      title: 'بررسی لرزش لباسشویی در نیشابور',
+      description: 'اگر لرزش شدید با ترازکردن دستگاه و توزیع دوباره لباس‌ها ادامه دارد، برای هماهنگی بررسی فنی در محل تماس بگیرید. زمان و مرحله بروز لرزش را توضیح دهید.',
+      service: 'repair-washing-machine',
+      link: 'جزئیات تعمیر لباسشویی',
+    },
+    'lg-washing-machine-problems': {
+      title: 'تعمیر لباسشویی در نیشابور',
+      description: 'اگر ایراد لباسشویی ال جی با بررسی دفترچه و موارد ساده برطرف نشده است، برای هماهنگی بررسی دستگاه تماس بگیرید. مدل و کد خطا را هنگام تماس اعلام کنید.',
+      service: 'repair-washing-machine',
+      link: 'جزئیات تعمیر لباسشویی',
+    },
+  }[post.slug];
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -184,6 +211,21 @@ export default function BlogPostPage({ params }: Props) {
         <p className="mb-6 border-r-4 border-turquoise pr-4 text-lg italic text-muted-foreground">
           {post.excerpt}
         </p>
+
+        {earlyCallout && (
+          <div className="mb-7 rounded-xl border border-turquoise/30 bg-muted/40 p-5">
+            <h2 className="mb-2 text-lg font-bold text-navy">{earlyCallout.title}</h2>
+            <p className="mb-3 leading-7 text-muted-foreground">{earlyCallout.description}</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <a href={siteConfig.phoneUrl} className="inline-flex items-center gap-2 rounded-lg bg-turquoise px-5 py-2.5 font-semibold text-white">
+                <Phone className="h-4 w-4" /> تماس با گلزاری: {siteConfig.phone}
+              </a>
+              <Link href={`/services/${earlyCallout.service}`} className="font-semibold text-turquoise hover:underline">
+                {earlyCallout.link}
+              </Link>
+            </div>
+          </div>
+        )}
 
         {post.slug === 'dishwasher-error-codes' && (
           <div className="mb-7 rounded-xl border border-turquoise/30 bg-muted/40 p-5">
