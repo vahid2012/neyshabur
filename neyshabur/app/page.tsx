@@ -35,7 +35,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 export const metadata: Metadata = {
   title: 'تعمیر لوازم خانگی در محل نیشابور | گلزاری',
   description:
-    'تعمیر لوازم خانگی در محل نیشابور؛ تعمیر یخچال، لباسشویی، ظرفشویی و سایر دستگاه‌ها در منزل شما. هماهنگی مراجعه: 09350844349',
+    'تعمیر لوازم خانگی در محل نیشابور؛ تعمیر یخچال، لباسشویی، پکیج، ظرفشویی و سایر دستگاه‌ها در منزل شما. هماهنگی مراجعه: 09350844349',
   alternates: { canonical: 'https://neyshabur-repair.ir' },
 };
 
@@ -93,7 +93,7 @@ export default function HomePage() {
                 تعمیر لوازم خانگی در محل نیشابور
               </h1>
               <p className="text-lg leading-relaxed text-white/90">
-                خدمات تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
+                خدمات تعمیر یخچال، لباسشویی، پکیج دیواری و زمینی، ظرفشویی، تلویزیون، کولر گازی،
                 اجاق گاز و سایر لوازم خانگی در نیشابور. بررسی مشکل، اعلام هزینه
                 پیش از تعمیر و هماهنگی خدمات.
               </p>
@@ -199,14 +199,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4">
           <div className="mx-auto mb-8 max-w-3xl text-center">
             <h2 id="priority-service-guides" className="text-2xl font-bold text-navy">
-              راهنمای تعمیر یخچال و ماشین لباسشویی در نیشابور
+              راهنمای تعمیر یخچال، لباسشویی و پکیج در نیشابور
             </h2>
             <p className="mt-3 leading-8 text-muted-foreground">
               اگر دستگاه در منزل دچار ایراد شده، نشانه خرابی و مدل آن را یادداشت کنید.
               برای بررسی و هماهنگی مراجعه تعمیرکار در نیشابور، تلفنی تماس بگیرید.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <Card className="h-full">
               <CardHeader>
                 <CardTitle>
@@ -246,6 +246,25 @@ export default function HomePage() {
               </CardContent>
             </Card>
           </div>
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle>
+                  <Link href="/services/repair-package-boiler" className="hover:text-turquoise">
+                    تعمیر پکیج دیواری و زمینی در نیشابور
+                  </Link>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-3 text-sm leading-7 text-muted-foreground">
+                  سردشدن آب گرم، گرم‌نشدن رادیاتورها، افت فشار، خاموش‌شدن یا نمایش کد خطا
+                  می‌تواند علت‌های مختلفی داشته باشد. برند، مدل، کد خطا و فشار نمایشگر را
+                  هنگام تماس اعلام کنید؛ قطعات گاز و محفظه دستگاه را دستکاری نکنید.
+                </p>
+                <Link href="/services/repair-package-boiler" className="text-sm font-semibold text-turquoise">
+                  نشانه‌ها و راهنمای تعمیر پکیج
+                </Link>
+              </CardContent>
+            </Card>
           <p className="mt-6 text-center text-sm text-muted-foreground">
             هماهنگی خدمات در محل نیشابور فقط از طریق تماس تلفنی:
             <a href={siteConfig.phoneUrl} className="mr-2 font-bold text-turquoise" dir="ltr">{siteConfig.phone}</a>
