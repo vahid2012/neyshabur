@@ -19,11 +19,11 @@ export function generateMetadata({ params }: Props): Metadata {
   const brand = brands.find((b) => b.slug === params.slug);
   if (!brand) return {};
   return {
-    title: `تعمیرات تخصصی لوازم خانگی ${brand.nameFa} در نیشابور`,
-    description: brand.description,
+    title: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور | گلزاری`,
+    description: `${brand.description} خدمات در محل مشتری در نیشابور با هماهنگی تلفنی؛ تماس: ${siteConfig.phone}.`,
     alternates: { canonical: `https://neyshabur-repair.ir/brands/${brand.slug}` },
     openGraph: {
-      title: `تعمیرات تخصصی لوازم خانگی ${brand.nameFa} در نیشابور`,
+      title: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
       description: brand.description,
     },
   };
@@ -34,7 +34,7 @@ function generateBrandContent(brand: Brand): string {
 
 ## دستگاه‌های درج‌شده برای این برند
 
-در فهرست خدمات فعلی سایت، دستگاه‌های زیر برای برند ${brand.nameFa} درج شده‌اند: ${brand.appliances.join('، ')}. امکان پذیرش هر دستگاه به نوع، مدل، وضعیت قطعات و بررسی اولیه بستگی دارد؛ پیش از مراجعه یا اعزام، مدل دستگاه را تلفنی اعلام کنید.
+در فهرست خدمات فعلی سایت، دستگاه‌های زیر برای برند ${brand.nameFa} درج شده‌اند: ${brand.appliances.join('، ')}. امکان پذیرش هر دستگاه به نوع، مدل، وضعیت قطعات و بررسی اولیه بستگی دارد؛ برای هماهنگی مراجعه، مدل دستگاه را تلفنی اعلام کنید.
 
 ## برای ثبت درخواست چه اطلاعاتی آماده کنید؟
 
@@ -159,7 +159,7 @@ export default function BrandPage({ params }: Props) {
         <div className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
           <Info className="h-5 w-5 shrink-0 text-amber-600" />
           <p className="text-sm text-amber-800">
-            توجه: گلزاری یک مجموعه مستقل تعمیرات است و نمایندگی رسمی برند {brand.nameFa} نیست. این صفحه صرفاً برای معرفی خدمات تعمیر مستقل است و ارتباطی با شرکت {brand.nameEn} ندارد.
+            توجه: گلزاری یک مجموعه مستقل تعمیرات است و نمایندگی رسمی برند {brand.nameFa} نیست. خدمات در محل مشتری در نیشابور با هماهنگی تلفنی ارائه می‌شود. این صفحه صرفاً برای معرفی خدمات تعمیر مستقل است و ارتباطی با شرکت {brand.nameEn} ندارد.
           </p>
         </div>
 
