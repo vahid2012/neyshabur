@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/breadcrumbs';
 import { ContactCTA } from '@/components/contact-cta';
 import { brands, Brand } from '@/lib/brands';
 import { services } from '@/lib/services';
+import { blogPosts } from '@/lib/blog-posts';
 import { siteConfig } from '@/lib/site-config';
 
 type Props = { params: { slug: string } };
@@ -67,6 +68,15 @@ export default function BrandPage({ params }: Props) {
     brand.appliances.some((a) => s.shortTitle.includes(a) || a.includes(s.shortTitle))
   );
   const servicesToShow = brandServices;
+  const brandNameTerms = [brand.nameFa.toLocaleLowerCase('fa'), brand.nameEn.toLocaleLowerCase()];
+  const brandArticles = blogPosts.filter((post) => {
+    const searchableText = `${post.title} ${post.excerpt} ${post.content}`.toLocaleLowerCase();
+    return brandNameTerms.some((term) => term && searchableText.includes(term));
+  }).slice(0, 3);
+  const applianceArticles = blogPosts
+    .filter((post) => brand.appliances.some((appliance) => post.category.includes(appliance) || appliance.includes(post.category)))
+    .filter((post) => !brandArticles.some((article) => article.slug === post.slug))
+    .slice(0, 3);
 
   const faqSchema = brand.faqs.length > 0 ? {
     '@context': 'https://schema.org',
@@ -213,6 +223,44 @@ export default function BrandPage({ params }: Props) {
             ))}
           </div>
         </section>}
+
+        {(brandArticles.length > 0 || applianceArticles.length > 0) && (
+          <section className="my-8" aria-labelledby="brand-guides-heading">
+            <h2 id="brand-guides-heading" className="mb-4 text-2xl font-bold text-navy">
+              راهنماهای مرتبط با {brand.nameFa} و دستگاه‌های آن
+            </h2>
+            {brandArticles.length > 0 && (
+              <div className="mb-5">
+                <h3 className="mb-3 text-lg font-semibold text-navy">مقاله‌های مرتبط با برند {brand.nameFa}</h3>
+                <ul className="space-y-3">
+                  {brandArticles.map((post) => (
+                    <li key={post.slug} className="rounded-lg border p-4">
+                      <Link href={`/blog/${post.slug}`} className="font-semibold text-turquoise hover:underline">
+                        {post.title}
+                      </Link>
+                      <p className="mt-2 text-sm leading-7 text-muted-foreground">{post.excerpt}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {applianceArticles.length > 0 && (
+              <div>
+                <h3 className="mb-3 text-lg font-semibold text-navy">راهنمای عیب‌یابی دستگاه‌های مرتبط</h3>
+                <ul className="space-y-3">
+                  {applianceArticles.map((post) => (
+                    <li key={post.slug} className="rounded-lg border p-4">
+                      <Link href={`/blog/${post.slug}`} className="font-semibold text-turquoise hover:underline">
+                        {post.title}
+                      </Link>
+                      <p className="mt-2 text-sm leading-7 text-muted-foreground">{post.excerpt}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* Other Brands */}
         <section className="my-8">
