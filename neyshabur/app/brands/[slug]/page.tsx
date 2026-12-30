@@ -19,7 +19,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const brand = brands.find((b) => b.slug === params.slug);
   if (!brand) return {};
   return {
-    title: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور | گلزاری`,
+    title: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
     description: `${brand.description} خدمات در محل مشتری در نیشابور با هماهنگی تلفنی؛ تماس: ${siteConfig.phone}.`,
     alternates: { canonical: `https://neyshabur-repair.ir/brands/${brand.slug}` },
     openGraph: {
