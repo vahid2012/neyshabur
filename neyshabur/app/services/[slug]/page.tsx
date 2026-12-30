@@ -26,7 +26,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const service = services.find((s) => s.slug === params.slug);
   if (!service) return {};
   return {
-    title: `${service.shortTitle} در محل نیشابور | تعمیر گلزاری`,
+    title: `${service.shortTitle} در محل نیشابور`,
     description: `${service.description} ارائه خدمت در محل مشتری در نیشابور با هماهنگی تلفنی؛ تماس: ${siteConfig.phone}.`,
     alternates: { canonical: `https://neyshabur-repair.ir/services/${service.slug}` },
     openGraph: {
