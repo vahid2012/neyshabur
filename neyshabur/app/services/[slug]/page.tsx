@@ -50,8 +50,6 @@ export default function ServicePage({ params }: Props) {
   const relatedPosts = blogPosts
     .filter((p) => p.category === service.shortTitle || p.category.includes(service.shortTitle))
     .slice(0, 3);
-  const fallbackPosts = blogPosts.slice(0, 3);
-  const postsToShow = relatedPosts.length > 0 ? relatedPosts : fallbackPosts;
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -59,7 +57,7 @@ export default function ServicePage({ params }: Props) {
     name: service.title,
     description: service.description,
     provider: {
-      '@id': `${siteConfig.url}/#localbusiness`,
+      '@id': `${siteConfig.url}/#organization`,
     },
     serviceType: 'تعمیر لوازم خانگی',
   };
@@ -230,10 +228,10 @@ export default function ServicePage({ params }: Props) {
         </section>}
 
         {/* Related Articles */}
-        <section className="my-8">
+        {relatedPosts.length > 0 && <section className="my-8">
           <h2 className="mb-4 text-2xl font-bold text-navy">مقالات مرتبط</h2>
           <div className="grid gap-4 md:grid-cols-3">
-            {postsToShow.map((post) => (
+            {relatedPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <Card className="group h-full overflow-hidden transition hover:shadow-md hover:border-turquoise">
                   {blogImageMap[post.slug] && (
@@ -257,7 +255,7 @@ export default function ServicePage({ params }: Props) {
               </Link>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Other Services */}
         <section className="my-8">
