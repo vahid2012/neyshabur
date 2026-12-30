@@ -34,7 +34,7 @@ function generateBrandContent(brand: Brand): string {
 
 ## دستگاه‌های درج‌شده برای این برند
 
-در فهرست خدمات فعلی سایت، دستگاه‌های زیر برای برند ${brand.nameFa} درج شده‌اند: ${brand.appliances.join('، ')}. امکان پذیرش هر دستگاه به نوع، مدل، وضعیت قطعات و بررسی اولیه بستگی دارد؛ برای هماهنگی مراجعه، مدل دستگاه را تلفنی اعلام کنید.
+در فهرست خدمات فعلی سایت، دستگاه‌های زیر برای برند ${brand.nameFa} درج شده‌اند: ${brand.appliances.join('، ')}. خدمات تعمیر در محل مشتری در نیشابور ارائه می‌شود؛ زمان مراجعه و امکان انجام کامل تعمیر در محل به نوع ایراد و نیاز به قطعه بستگی دارد. اگر انتقال دستگاه لازم باشد، پیش از هر اقدامی با شما هماهنگ می‌شود.
 
 ## برای ثبت درخواست چه اطلاعاتی آماده کنید؟
 
@@ -55,7 +55,7 @@ function generateBrandContent(brand: Brand): string {
 
 ## ثبت درخواست تعمیر در نیشابور
 
-برای بررسی امکان سرویس دستگاه ${brand.nameFa} و هماهنگی مراجعه در نیشابور با شماره ${siteConfig.phone} تماس بگیرید. پیش از هماهنگی، نوع دستگاه و مدل آن بررسی می‌شود.`;
+برای هماهنگی تعمیر دستگاه ${brand.nameFa} در محل مشتری در نیشابور با شماره ${siteConfig.phone} تماس بگیرید. نوع دستگاه، مدل و نشانه خرابی را اعلام کنید.`;
 }
 
 export default function BrandPage({ params }: Props) {
@@ -81,8 +81,8 @@ export default function BrandPage({ params }: Props) {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `تعمیرات تخصصی لوازم خانگی ${brand.nameFa} در نیشابور`,
-    description: brand.description,
+    name: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
+    description: `${brand.description} خدمات در محل مشتری در نیشابور با هماهنگی تلفنی.`,
     provider: {
       '@id': `${siteConfig.url}/#localbusiness`,
     },
@@ -234,7 +234,7 @@ export default function BrandPage({ params }: Props) {
 
         <ContactCTA
           title={`لوازم خانگی ${brand.nameFa} شما نیاز به تعمیر دارد؟`}
-          description="برای بررسی امکان سرویس، مدل دستگاه و نشانه خرابی را هنگام تماس اعلام کنید."
+          description="برای هماهنگی مراجعه تعمیرکار به محل شما در نیشابور، نوع دستگاه، مدل و نشانه خرابی را تلفنی اعلام کنید."
         />
       </article>
     </SiteLayout>
