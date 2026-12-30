@@ -19,12 +19,12 @@ export function generateMetadata({ params }: Props): Metadata {
   const brand = brands.find((b) => b.slug === params.slug);
   if (!brand) return {};
   return {
-    title: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
-    description: `${brand.description} خدمات در محل مشتری در نیشابور با هماهنگی تلفنی؛ تماس: ${siteConfig.phone}.`,
+    title: `تعمیر ${brand.nameFa} در نیشابور | گلزاری`,
+    description: `تعمیر لوازم خانگی ${brand.nameFa} در نیشابور؛ ${brand.appliances.join('، ')}. هماهنگی بررسی و تعمیر در محل مشتری با تماس تلفنی.`,
     alternates: { canonical: `https://neyshabur-repair.ir/brands/${brand.slug}` },
     openGraph: {
-      title: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
-      description: brand.description,
+      title: `تعمیر ${brand.nameFa} در نیشابور | گلزاری`,
+      description: `بررسی و تعمیر ${brand.nameFa} در نیشابور؛ ${brand.appliances.join('، ')}. برای هماهنگی مراجعه در محل تماس بگیرید.`,
     },
   };
 }
@@ -81,8 +81,8 @@ export default function BrandPage({ params }: Props) {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
-    description: `${brand.description} خدمات در محل مشتری در نیشابور با هماهنگی تلفنی.`,
+    name: `تعمیر لوازم خانگی ${brand.nameFa} در نیشابور`,
+    description: `بررسی و تعمیر دستگاه‌های ${brand.nameFa} در نیشابور؛ ${brand.appliances.join('، ')}. هماهنگی خدمات در محل مشتری به‌صورت تلفنی.`,
     provider: {
       '@id': `${siteConfig.url}/#organization`,
     },
@@ -152,7 +152,7 @@ export default function BrandPage({ params }: Props) {
 
       <article className="mx-auto max-w-4xl px-4 py-8">
         <h1 className="mb-4 text-3xl font-bold text-navy">
-          تعمیرات تخصصی لوازم خانگی {brand.nameFa} در نیشابور
+          تعمیر {brand.nameFa} در نیشابور
         </h1>
         <p className="mb-6 text-lg text-muted-foreground">{brand.description}</p>
 
