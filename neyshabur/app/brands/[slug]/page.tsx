@@ -84,7 +84,7 @@ export default function BrandPage({ params }: Props) {
     name: `تعمیر لوازم خانگی ${brand.nameFa} در محل نیشابور`,
     description: `${brand.description} خدمات در محل مشتری در نیشابور با هماهنگی تلفنی.`,
     provider: {
-      '@id': `${siteConfig.url}/#localbusiness`,
+      '@id': `${siteConfig.url}/#organization`,
     },
     brand: { '@type': 'Brand', name: brand.nameEn },
   };
