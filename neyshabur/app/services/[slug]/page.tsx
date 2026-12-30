@@ -173,22 +173,11 @@ export default function ServicePage({ params }: Props) {
 
         <div className="prose-persian max-w-none">{renderContent()}</div>
 
-        {/* Service process: factual, non-promissory guidance */}
-        <div className="my-8 rounded-lg border p-5">
-          <h2 className="mb-3 text-lg font-bold text-navy">پیش از ثبت درخواست</h2>
-          <ul className="list-disc space-y-2 pr-5 text-sm leading-7 text-muted-foreground">
-            <li>نوع دستگاه، برند و مدل آن را آماده کنید.</li>
-            <li>نشانه خرابی و کد خطای نمایشگر را دقیق توضیح دهید.</li>
-            <li>خدمات در محل مشتری در نیشابور انجام می‌شود؛ زمان مراجعه تلفنی هماهنگ خواهد شد.</li>
-            <li>پیش از شروع تعمیر، درباره هزینه و نیاز به قطعه با شما هماهنگ می‌شود.</li>
-          </ul>
-        </div>
-
         {serviceSecondaryImageMap[service.slug] && (
           <div className="relative my-8 h-56 overflow-hidden rounded-xl sm:h-64">
             <Image
               src={serviceSecondaryImageMap[service.slug]}
-              alt={`${service.title} - تعمیر تخصصی`}
+              alt={`${service.title} - تصویر دستگاه`}
               fill
               className="object-cover"
             />
