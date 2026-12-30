@@ -26,11 +26,11 @@ export function generateMetadata({ params }: Props): Metadata {
   const service = services.find((s) => s.slug === params.slug);
   if (!service) return {};
   return {
-    title: `${service.shortTitle} در محل نیشابور`,
+    title: `تعمیر ${service.shortTitle} در نیشابور | گلزاری`,
     description: `${service.description} ارائه خدمت در محل مشتری در نیشابور با هماهنگی تلفنی؛ تماس: ${siteConfig.phone}.`,
     alternates: { canonical: `https://neyshabur-repair.ir/services/${service.slug}` },
     openGraph: {
-      title: `${service.shortTitle} در محل نیشابور | تعمیر گلزاری`,
+      title: `تعمیر ${service.shortTitle} در نیشابور | گلزاری`,
       description: `${service.description} خدمات در محل مشتری با هماهنگی تلفنی. تماس: ${siteConfig.phone}.`,
       url: `https://neyshabur-repair.ir/services/${service.slug}`,
     },
