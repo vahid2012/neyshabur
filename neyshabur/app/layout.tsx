@@ -74,8 +74,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              '@id': 'https://neyshabur-repair.ir/#localbusiness',
+              '@type': 'Organization',
+              '@id': 'https://neyshabur-repair.ir/#organization',
               name: 'تعمیر لوازم خانگی گلزاری',
               telephone: '+989350844349',
               url: 'https://neyshabur-repair.ir',
@@ -107,7 +107,7 @@ export default function RootLayout({
               name: 'تعمیر لوازم خانگی گلزاری',
               url: 'https://neyshabur-repair.ir',
               inLanguage: 'fa-IR',
-              publisher: { '@id': 'https://neyshabur-repair.ir/#localbusiness' },
+              publisher: { '@id': 'https://neyshabur-repair.ir/#organization' },
             }),
           }}
         />
