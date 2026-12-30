@@ -257,23 +257,7 @@ export default function ServicePage({ params }: Props) {
           </div>
         </section>}
 
-        {/* Other Services */}
-        <section className="my-8">
-          <h2 className="mb-4 text-2xl font-bold text-navy">سایر خدمات تعمیر</h2>
-          <div className="flex flex-wrap gap-2">
-            {services
-              .filter((s) => s.slug !== service.slug)
-              .map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/services/${s.slug}`}
-                  className="rounded-full border px-4 py-2 text-sm font-medium transition hover:border-turquoise hover:text-turquoise"
-                >
-                  {s.shortTitle}
-                </Link>
-              ))}
-          </div>
-        </section>
+
 
         <ContactCTA
           title={`${service.shortTitle} شما نیاز به تعمیر دارد؟`}
