@@ -1,67 +1,9 @@
-'use client';
-
-import { useState } from 'react';
-import { Phone, MessageCircle } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { SiteLayout } from '@/components/site-layout';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { siteConfig } from '@/lib/site-config';
-import { services } from '@/lib/services';
-import { brands } from '@/lib/brands';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { useToast } from '@/hooks/use-toast';
 
 export default function ContactPage() {
-  const { toast } = useToast();
-  const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    appliance: '',
-    brand: '',
-    problem: '',
-  });
-
-  const handleChange = (field: string, value: string) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim()) {
-      toast({
-        title: 'اطلاعات ناقص است',
-        description: 'لطفاً نام و شماره تماس را وارد کنید.',
-        variant: 'destructive',
-      });
-      return;
-    }
-
-    const message = [
-      'سلام، برای تعمیر لوازم خانگی درخواست دارم.',
-      `نام: ${form.name.trim()}`,
-      `شماره تماس: ${form.phone.trim()}`,
-      form.appliance ? `دستگاه: ${form.appliance}` : '',
-      form.brand ? `برند: ${form.brand}` : '',
-      form.problem ? `شرح مشکل: ${form.problem.trim()}` : '',
-    ].filter(Boolean).join('\n');
-
-    const whatsappUrl = `https://wa.me/989350844349?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    toast({
-      title: 'درخواست آماده ارسال است',
-      description: 'پیام در واتساپ باز می‌شود؛ برای ثبت درخواست، دکمه ارسال را در واتساپ بزنید.',
-    });
-  };
-
   return (
     <SiteLayout>
       <div className="bg-muted/30 py-8">
@@ -70,132 +12,24 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="mb-6 text-3xl font-bold text-navy">تماس با ما</h1>
-
-        <div className="grid gap-8 lg:grid-cols-2">
-          {/* Contact Info */}
-          <div className="space-y-6">
-            <div className="rounded-xl bg-navy p-6 text-white">
-              <h2 className="mb-4 text-xl font-bold">اطلاعات تماس</h2>
-              <div className="space-y-4">
-                <a
-                  href={siteConfig.phoneUrl}
-                  className="flex items-center gap-3 rounded-lg bg-white/10 p-4 transition hover:bg-white/20"
-                >
-                  <Phone className="h-6 w-6 text-turquoise-light" />
-                  <div>
-                    <div className="text-xs text-white/70">تماس تلفنی</div>
-                    <div className="text-lg font-bold" dir="ltr">{siteConfig.phone}</div>
-                  </div>
-                </a>
-              </div>
-            </div>
-
-            <div className="rounded-xl border p-6">
-              <h2 className="mb-3 font-bold text-navy">هماهنگی زمان خدمات</h2>
-              <p className="text-sm text-muted-foreground">
-                برای اطلاع از زمان پاسخ‌گویی و هماهنگی بررسی یا تعمیر دستگاه،
-                لطفاً با شماره تماس بالا هماهنگ کنید.
-              </p>
-            </div>
-
-            <div className="rounded-xl border p-6">
-              <h2 className="mb-3 font-bold text-navy">منطقه خدماتی</h2>
-              <p className="text-sm text-muted-foreground">
-                خدمات ما در شهر نیشابور ارائه می‌شود. برای مناطق اطراف نیشابور،
-                پیش از رزرو تماس بگیرید تا امکان سرویس‌دهی تأیید شود.
-              </p>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="rounded-xl border p-6">
-            <h2 className="mb-4 text-xl font-bold text-navy">فرم درخواست تعمیر</h2>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">نام و نام خانوادگی *</Label>
-                <Input
-                  id="name"
-                  value={form.name}
-                  onChange={(e) => handleChange('name', e.target.value)}
-                  placeholder="نام خود را وارد کنید"
-                  required
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="phone">شماره تماس *</Label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  value={form.phone}
-                  onChange={(e) => handleChange('phone', e.target.value)}
-                  placeholder="09xxxxxxxxx"
-                  required
-                  dir="ltr"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="appliance">نوع دستگاه</Label>
-                <Select onValueChange={(v) => handleChange('appliance', v)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="انتخاب کنید" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {services.map((s) => (
-                      <SelectItem key={s.slug} value={s.shortTitle}>
-                        {s.shortTitle}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="brand">برند دستگاه</Label>
-                <Select onValueChange={(v) => handleChange('brand', v)}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="انتخاب کنید" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {brands.map((b) => (
-                      <SelectItem key={b.slug} value={b.nameFa}>
-                        {b.nameFa}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="problem">شرح مشکل</Label>
-                <Textarea
-                  id="problem"
-                  value={form.problem}
-                  onChange={(e) => handleChange('problem', e.target.value)}
-                  placeholder="مشکل دستگاه را شرح دهید"
-                  rows={3}
-                />
-              </div>
-
-              <Button
-                type="submit"
-                className="w-full bg-turquoise hover:bg-turquoise-dark"
-              >
-                ارسال درخواست در واتساپ
-                <MessageCircle className="mr-2 h-4 w-4" />
-              </Button>
-
-              <p className="text-center text-xs text-muted-foreground">
-                پس از بازشدن واتساپ، پیام را بررسی و دکمه ارسال را بزنید. اطلاعات شما در این سایت ذخیره نمی‌شود.
-              </p>
-            </form>
-          </div>
+      <section className="mx-auto max-w-3xl px-4 py-16 text-center">
+        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-turquoise/10 text-turquoise">
+          <Phone className="h-8 w-8" />
         </div>
-      </div>
+        <h1 className="mb-4 text-3xl font-bold text-navy">تماس تلفنی برای تعمیر لوازم خانگی در نیشابور</h1>
+        <p className="mb-8 text-base leading-8 text-muted-foreground">
+          برای هماهنگی بررسی و تعمیر یخچال، لباسشویی و سایر لوازم خانگی، مستقیماً تماس بگیرید.
+        </p>
+        <a
+          href={siteConfig.phoneUrl}
+          className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-turquoise px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:bg-turquoise-dark"
+          aria-label={`تماس تلفنی با گلزاری به شماره ${siteConfig.phone}`}
+        >
+          <Phone className="h-5 w-5" />
+          <span dir="ltr">{siteConfig.phone}</span>
+        </a>
+        <p className="mt-4 text-sm text-muted-foreground">برای تماس، روی شماره بالا بزنید.</p>
+      </section>
     </SiteLayout>
   );
 }
