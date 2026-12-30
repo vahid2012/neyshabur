@@ -97,7 +97,7 @@ export default function BlogPostPage({ params }: Props) {
     mainEntityOfPage: `https://neyshabur-repair.ir/blog/${post.slug}`,
     inLanguage: 'fa-IR',
     author: { '@type': 'Organization', name: post.author, url: siteConfig.url },
-    publisher: { '@id': `${siteConfig.url}/#localbusiness` },
+    publisher: { '@id': `${siteConfig.url}/#organization` },
   };
 
   const renderContent = () => {
