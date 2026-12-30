@@ -21,7 +21,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const area = serviceAreas.find((a) => a.slug === params.slug && a.verified);
   if (!area) return {};
   return {
-    title: `تعمیر لوازم خانگی در ${area.name} | گلزاری`,
+    title: `تعمیر لوازم خانگی در ${area.name}`,
     description: `تعمیرات تخصصی لوازم خانگی در ${area.name} توسط مرکز گلزاری. تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون و سایر لوازم خانگی.`,
     alternates: { canonical: `https://neyshabur-repair.ir/areas/${area.slug}` },
   };
