@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { Phone } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
 
@@ -21,12 +20,6 @@ export function ContactCTA({
           <Phone className="h-5 w-5" />
           <span dir="ltr">{siteConfig.phone}</span>
         </a>
-        <Link
-          href="/contact"
-          className="flex items-center gap-2 rounded-lg border-2 border-white px-6 py-3 font-bold text-white transition hover:bg-white hover:text-navy"
-        >
-          فرم تماس
-        </Link>
       </div>
     </div>
   );
