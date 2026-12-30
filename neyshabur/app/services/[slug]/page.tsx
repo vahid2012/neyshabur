@@ -26,12 +26,12 @@ export function generateMetadata({ params }: Props): Metadata {
   const service = services.find((s) => s.slug === params.slug);
   if (!service) return {};
   return {
-    title: service.title,
-    description: service.description,
+    title: `${service.shortTitle} در محل نیشابور | تعمیر گلزاری`,
+    description: `${service.description} ارائه خدمت در محل مشتری در نیشابور با هماهنگی تلفنی؛ تماس: ${siteConfig.phone}.`,
     alternates: { canonical: `https://neyshabur-repair.ir/services/${service.slug}` },
     openGraph: {
-      title: service.title,
-      description: service.description,
+      title: `${service.shortTitle} در محل نیشابور | تعمیر گلزاری`,
+      description: `${service.description} خدمات در محل مشتری با هماهنگی تلفنی. تماس: ${siteConfig.phone}.`,
       url: `https://neyshabur-repair.ir/services/${service.slug}`,
     },
   };
@@ -145,6 +145,11 @@ export default function ServicePage({ params }: Props) {
       <article className="mx-auto max-w-4xl px-4 py-8">
         <h1 className="mb-4 text-3xl font-bold text-navy">{service.title}</h1>
         <p className="mb-6 text-lg text-muted-foreground">{service.description}</p>
+        <div className="mb-6 rounded-xl border border-turquoise/30 bg-turquoise/5 p-4">
+          <p className="font-semibold text-navy">تعمیر در محل شما در نیشابور</p>
+          <p className="mt-1 text-sm leading-7 text-muted-foreground">برای هماهنگی مراجعه تعمیرکار تماس بگیرید. نوع دستگاه، برند، مدل و شرح خرابی را اعلام کنید؛ اگر موردی به انتقال دستگاه نیاز داشته باشد، پیش از هر اقدامی با شما هماهنگ می‌شود.</p>
+          <a href={siteConfig.phoneUrl} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-turquoise px-4 py-2 font-semibold text-white"><Phone className="h-4 w-4" /> تماس تلفنی: <span dir="ltr">{siteConfig.phone}</span></a>
+        </div>
 
         {serviceImageMap[service.slug] && (
           <div className="relative mb-8 h-64 overflow-hidden rounded-xl sm:h-80">
@@ -176,7 +181,7 @@ export default function ServicePage({ params }: Props) {
           <ul className="list-disc space-y-2 pr-5 text-sm leading-7 text-muted-foreground">
             <li>نوع دستگاه، برند و مدل آن را آماده کنید.</li>
             <li>نشانه خرابی و کد خطای نمایشگر را دقیق توضیح دهید.</li>
-            <li>هزینه و زمان مراجعه پس از بررسی اولیه و هماهنگی اعلام می‌شود.</li>
+            <li>خدمات در محل مشتری در نیشابور انجام می‌شود؛ زمان مراجعه تلفنی هماهنگ خواهد شد.</li>
             <li>پیش از شروع تعمیر، درباره هزینه و نیاز به قطعه با شما هماهنگ می‌شود.</li>
           </ul>
         </div>
@@ -274,7 +279,7 @@ export default function ServicePage({ params }: Props) {
 
         <ContactCTA
           title={`${service.shortTitle} شما نیاز به تعمیر دارد؟`}
-          description="برای بررسی امکان ارائه خدمت، مدل دستگاه و شرح ایراد را هنگام تماس اعلام کنید."
+          description="تعمیرکار برای بررسی دستگاه به محل شما در نیشابور مراجعه می‌کند. برای هماهنگی زمان، مدل دستگاه و شرح ایراد را تلفنی اعلام کنید."
         />
       </article>
     </SiteLayout>
