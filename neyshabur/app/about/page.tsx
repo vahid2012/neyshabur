@@ -73,7 +73,7 @@ export default function AboutPage() {
         <div className="mb-8 grid gap-6 sm:grid-cols-2">
           <div className="rounded-xl border p-6">
             <Award className="mb-3 h-8 w-8 text-turquoise" />
-            <h2 className="mb-2 font-bold text-navy">تخصص و تجربه</h2>
+            <h2 className="mb-2 font-bold text-navy">هماهنگی تلفنی</h2>
             <p className="text-sm text-muted-foreground">
               برای بررسی دستگاه، نوع، برند، مدل و نشانه خرابی را تلفنی اعلام کنید تا امکان خدمت و زمان مراجعه هماهنگ شود.
             </p>
