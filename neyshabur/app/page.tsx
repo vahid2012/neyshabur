@@ -33,9 +33,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export const metadata: Metadata = {
-  title: 'تعمیر لوازم خانگی گلزاری در نیشابور',
+  title: 'تعمیر لوازم خانگی در محل نیشابور | گلزاری',
   description:
-    'تعمیر لوازم خانگی در نیشابور؛ بررسی مشکل و هماهنگی تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و سایر لوازم خانگی. تماس: 09350844349',
+    'تعمیر لوازم خانگی در محل نیشابور؛ تعمیر یخچال، لباسشویی، ظرفشویی و سایر دستگاه‌ها در منزل شما. هماهنگی مراجعه: 09350844349',
   alternates: { canonical: 'https://neyshabur-repair.ir' },
 };
 
@@ -87,10 +87,10 @@ export default function HomePage() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm">
                 <MapPin className="h-4 w-4" />
-                خدمات تعمیر لوازم خانگی در نیشابور
+                تعمیر لوازم خانگی در محل نیشابور
               </div>
               <h1 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-                تعمیر لوازم خانگی گلزاری در نیشابور
+                تعمیر لوازم خانگی در محل نیشابور
               </h1>
               <p className="text-lg leading-relaxed text-white/90">
                 خدمات تعمیر یخچال، لباسشویی، ظرفشویی، تلویزیون، کولر گازی،
@@ -200,7 +200,7 @@ export default function HomePage() {
           <div className="mb-8 text-center">
             <h2 className="text-3xl font-bold text-navy">برندهای قابل بررسی</h2>
             <p className="mt-2 text-muted-foreground">
-              امکان پذیرش هر مدل پس از بررسی اولیه تأیید می‌شود؛ گلزاری نمایندگی رسمی برندها نیست.
+              برای هماهنگی تعمیر در محل؛ گلزاری نمایندگی رسمی برندها نیست.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
