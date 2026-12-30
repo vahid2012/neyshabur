@@ -194,6 +194,65 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Priority local service guides */}
+      <section className="bg-muted/40 py-12" aria-labelledby="priority-service-guides">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto mb-8 max-w-3xl text-center">
+            <h2 id="priority-service-guides" className="text-2xl font-bold text-navy">
+              راهنمای تعمیر یخچال و ماشین لباسشویی در نیشابور
+            </h2>
+            <p className="mt-3 leading-8 text-muted-foreground">
+              اگر دستگاه در منزل دچار ایراد شده، نشانه خرابی و مدل آن را یادداشت کنید.
+              برای بررسی و هماهنگی مراجعه تعمیرکار در نیشابور، تلفنی تماس بگیرید.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle>
+                  <Link href="/services/repair-fridge-freezer" className="hover:text-turquoise">
+                    تعمیر یخچال و فریزر در نیشابور
+                  </Link>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-3 text-sm leading-7 text-muted-foreground">
+                  خنک‌نکردن، برفک غیرعادی، آب‌ریزی، صدای تازه یا کارکرد مداوم یخچال
+                  می‌تواند علت‌های متفاوتی داشته باشد. دمای تنظیم‌شده و اینکه فریزر
+                  هم گرم شده است یا نه را هنگام تماس توضیح دهید.
+                </p>
+                <Link href="/services/repair-fridge-freezer" className="text-sm font-semibold text-turquoise">
+                  نشانه‌ها و راهنمای تعمیر یخچال
+                </Link>
+              </CardContent>
+            </Card>
+            <Card className="h-full">
+              <CardHeader>
+                <CardTitle>
+                  <Link href="/services/repair-washing-machine" className="hover:text-turquoise">
+                    تعمیر ماشین لباسشویی در نیشابور
+                  </Link>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="mb-3 text-sm leading-7 text-muted-foreground">
+                  آبگیری‌نکردن، تخلیه‌نشدن، نچرخیدن دیگ، لرزش یا نشتی از ایرادهای
+                  قابل بررسی هستند. مرحله توقف برنامه، کد خطا و وجود آب داخل دیگ
+                  را یادداشت کنید.
+                </p>
+                <Link href="/services/repair-washing-machine" className="text-sm font-semibold text-turquoise">
+                  نشانه‌ها و راهنمای تعمیر لباسشویی
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            هماهنگی خدمات در محل نیشابور فقط از طریق تماس تلفنی:
+            <a href={siteConfig.phoneUrl} className="mr-2 font-bold text-turquoise" dir="ltr">{siteConfig.phone}</a>
+          </p>
+        </div>
+      </section>
+
       {/* Brands Section */}
       <section className="bg-muted/50 py-12">
         <div className="mx-auto max-w-7xl px-4">
