@@ -1,67 +1,44 @@
-# Neyshabur Repair - llms.txt
-# Machine-readable website guide for AI-powered search systems
+# راهنمای سایت تعمیر لوازم خانگی گلزاری
 
-## Site Information
-- Name: تعمیرات تخصصی لوازم خانگی گلزاری
-- URL: https://neyshabur-repair.ir
-- Language: Persian (fa-IR)
-- Location: Neyshabur, Razavi Khorasan, Iran
-- Phone: +989350844349
-- WhatsApp: https://wa.me/989350844349
+## اطلاعات اصلی
+- نام: تعمیر لوازم خانگی گلزاری
+- وب‌سایت: https://neyshabur-repair.ir
+- زبان: فارسی
+- شهر محل ارائه خدمات: نیشابور، خراسان رضوی، ایران
+- روش تماس و هماهنگی: تماس تلفنی
+- تلفن: 09350844349
+- خدمات در محل مشتری ارائه می‌شود.
+- نشانی عمومی برای مراجعه حضوری اعلام نشده است؛ برای هماهنگی مراجعه با تلفن تماس بگیرید.
 
-## Business Description
-تعمیرات تخصصی لوازم خانگی گلزاری ارائه‌دهنده خدمات تعمیر لوازم خانگی در نیشابور و مناطق تحت پوشش است. خدمات شامل تعمیر یخچال و فریزر، ماشین لباسشویی، ماشین ظرفشویی، تلویزیون، کولر گازی، اجاق گاز و فر، مایکروویو، جاروبرقی، پکیج، آبگرمکن و لوازم برقی کوچک است.
+## معرفی خدمات
+گلزاری خدمات بررسی و تعمیر لوازم خانگی را در محل مشتری در شهر نیشابور ارائه می‌کند. امکان ارائه خدمت برای هر دستگاه و نوع خرابی پس از تماس و هماهنگی اولیه مشخص می‌شود. در مواردی که تعمیر در محل امکان‌پذیر نباشد، شیوه ادامه کار باید پیش از جابه‌جایی دستگاه با مشتری هماهنگ شود.
 
-## Important Pages
+## صفحات مهم
+- خانه: https://neyshabur-repair.ir/
+- خدمات: https://neyshabur-repair.ir/services
+- برندها: https://neyshabur-repair.ir/brands
+- محدوده خدمات: https://neyshabur-repair.ir/areas
+- وبلاگ: https://neyshabur-repair.ir/blog
+- درباره ما: https://neyshabur-repair.ir/about
+- تماس تلفنی: https://neyshabur-repair.ir/contact
+- پرسش‌های متداول: https://neyshabur-repair.ir/faq
 
-### Main Pages
-- Homepage: https://neyshabur-repair.ir/
-- Services: https://neyshabur-repair.ir/services
-- Brands: https://neyshabur-repair.ir/brands
-- Service Areas: https://neyshabur-repair.ir/areas
-- Blog: https://neyshabur-repair.ir/blog
-- About: https://neyshabur-repair.ir/about
-- Contact: https://neyshabur-repair.ir/contact
-- FAQ: https://neyshabur-repair.ir/faq
-
-### Appliance Repair Services
-- تعمیر یخچال و فریزر: https://neyshabur-repair.ir/services/repair-fridge-freezer
-- تعمیر ماشین لباسشویی: https://neyshabur-repair.ir/services/repair-washing-machine
-- تعمیر ماشین ظرفشویی: https://neyshabur-repair.ir/services/repair-dishwasher
-- تعمیر تلویزیون: https://neyshabur-repair.ir/services/repair-tv
-- تعمیر کولر گازی: https://neyshabur-repair.ir/services/repair-air-conditioner
-- تعمیر اجاق گاز و فر: https://neyshabur-repair.ir/services/repair-stove-oven
-- تعمیر مایکروویو: https://neyshabur-repair.ir/services/repair-microwave
-- تعمیر جاروبرقی: https://neyshabur-repair.ir/services/repair-vacuum-cleaner
-- تعمیر اتو و لوازم کوچک: https://neyshabur-repair.ir/services/repair-small-appliances
-- تعمیر پکیج: https://neyshabur-repair.ir/services/repair-package-boiler
-- تعمیر آبگرمکن: https://neyshabur-repair.ir/services/repair-water-heater
+## خدمات دستگاه‌ها
+- یخچال و فریزر: https://neyshabur-repair.ir/services/repair-fridge-freezer
+- ماشین لباسشویی: https://neyshabur-repair.ir/services/repair-washing-machine
+- ماشین ظرفشویی: https://neyshabur-repair.ir/services/repair-dishwasher
+- تلویزیون: https://neyshabur-repair.ir/services/repair-tv
+- کولر گازی: https://neyshabur-repair.ir/services/repair-air-conditioner
+- اجاق گاز و فر: https://neyshabur-repair.ir/services/repair-stove-oven
+- مایکروویو: https://neyshabur-repair.ir/services/repair-microwave
+- جاروبرقی: https://neyshabur-repair.ir/services/repair-vacuum-cleaner
+- اتو و لوازم برقی کوچک: https://neyshabur-repair.ir/services/repair-small-appliances
+- پکیج: https://neyshabur-repair.ir/services/repair-package-boiler
+- آبگرمکن: https://neyshabur-repair.ir/services/repair-water-heater
 - تعمیرات عمومی: https://neyshabur-repair.ir/services/repair-all-home-appliances
 
-### Brand Repair Pages
-- Samsung: https://neyshabur-repair.ir/brands/samsung
-- LG: https://neyshabur-repair.ir/brands/lg
-- Bosch: https://neyshabur-repair.ir/brands/bosch
-- Daewoo: https://neyshabur-repair.ir/brands/daewoo
-- Snowa: https://neyshabur-repair.ir/brands/snowa
-- Pakshoma: https://neyshabur-repair.ir/brands/pakshoma
-- Hisense: https://neyshabur-repair.ir/brands/hisense
-- Beko: https://neyshabur-repair.ir/brands/beko
-- Whirlpool: https://neyshabur-repair.ir/brands/whirlpool
-- Electrolux: https://neyshabur-repair.ir/brands/electrolux
-- Haier: https://neyshabur-repair.ir/brands/haier
-- Panasonic: https://neyshabur-repair.ir/brands/panasonic
-- TCL: https://neyshabur-repair.ir/brands/tcl
-- Gplus: https://neyshabur-repair.ir/brands/gplus
-
-## Important Notes
-- We are NOT an official authorized service center for any brand
-- We provide specialized repair services by experienced technicians
-- We use original and quality parts
-- We provide warranty for repairs
-- Most repairs are done on-site at customer's location in Neyshabur
-
-## Contact
-- Phone: +989350844349
-- WhatsApp: https://wa.me/989350844349
-- City: Neyshabur, Razavi Khorasan, Iran
+## شفافیت
+- گلزاری نمایندگی رسمی برندهای نام‌برده‌شده نیست.
+- محدوده تأییدشده خدمات، شهر نیشابور است. پوشش مناطق اطراف باید تلفنی تأیید شود.
+- هزینه و امکان تعمیر پس از بررسی نوع دستگاه و نشانه‌های خرابی اعلام می‌شود.
+- برای هماهنگی، فقط از شماره تلفن بالا استفاده کنید.
