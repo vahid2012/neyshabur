@@ -73,7 +73,7 @@ export default function ServicePage({ params }: Props) {
   };
 
   const renderContent = () => {
-    const lines = content.split('\\n');
+    const lines = content.split('\n');
     const elements: React.ReactNode[] = [];
     let currentList: string[] = [];
 
@@ -103,17 +103,17 @@ export default function ServicePage({ params }: Props) {
       } else if (line.startsWith('- ')) {
         const itemText = line
           .slice(2)
-          .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')
-          .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" class="text-turquoise underline">$1</a>');
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-turquoise underline">$1</a>');
         currentList.push(itemText);
-      } else if (line.match(/^\\d+\\.\\s/)) {
-        const itemText = line.replace(/^\\d+\\.\\s/, '').replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>');
+      } else if (line.match(/^\d+\.\s/)) {
+        const itemText = line.replace(/^\d+\.\s/, '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
         currentList.push(itemText);
       } else if (line.trim()) {
         flushList(i);
         const paraText = line
-          .replace(/\\*\\*(.*?)\\*\\*/g, '<strong>$1</strong>')
-          .replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" class="text-turquoise underline">$1</a>');
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-turquoise underline">$1</a>');
         elements.push(
           <p key={i} className="mb-4 leading-loose text-muted-foreground" dangerouslySetInnerHTML={{ __html: paraText }} />
         );
