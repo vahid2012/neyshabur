@@ -5,6 +5,7 @@ export const siteConfig = {
   phone: '09350844349',
   phoneIntl: '+989350844349',
   phoneUrl: 'tel:+989350844349',
+  whatsapp: 'https://wa.me/989350844349',
   contactName: 'گلزاری',
   city: 'نیشابور',
   province: 'خراسان رضوی',
