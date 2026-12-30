@@ -245,7 +245,6 @@ export default function HomePage() {
                 </Link>
               </CardContent>
             </Card>
-          </div>
             <Card className="h-full">
               <CardHeader>
                 <CardTitle>
@@ -265,6 +264,7 @@ export default function HomePage() {
                 </Link>
               </CardContent>
             </Card>
+          </div>
           <p className="mt-6 text-center text-sm text-muted-foreground">
             هماهنگی خدمات در محل نیشابور فقط از طریق تماس تلفنی:
             <a href={siteConfig.phoneUrl} className="mr-2 font-bold text-turquoise" dir="ltr">{siteConfig.phone}</a>
